@@ -4,8 +4,6 @@
  * 새 포트폴리오 항목 추가 방법 (How to add item 007+):
  * 1) 이미지 파일을 ./assets/projects/my-project.png (권장 1:1 정사각형, 960x960px 이상)에 넣습니다.
  * 2) 아래 DEFAULT_PROJECTS 배열 맨 아래(또는 맨 위)에 새 객체를 추가합니다.
- *    또는 사이트 상단 "+ ADD WORK" 버튼을 눌러 실시간으로 미리보기한 뒤
- *    "COPY projects.js SNIPPET" 버튼으로 코드를 복사해 붙여넣을 수 있습니다.
  */
 
 export const CATEGORIES = ['ALL', 'PRODUCT', 'FURNITURE', 'SYSTEM'];
