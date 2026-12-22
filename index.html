@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stacked Stack — Design &amp; Visual Experiments</title>
+  <meta name="description" content="An independent archive of objects, furniture, visual systems, and material experiments by Stacked Stack." />
+  <meta name="theme-color" content="#0101F9" />
+  <meta property="og:title" content="Stacked Stack — Design &amp; Visual Experiments" />
+  <meta property="og:description" content="An independent archive of objects, furniture, visual systems, and material experiments." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://stackedstack.com/" />
+  <meta property="og:image" content="./assets/projects/gridspec.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230101F9'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3Cpath d='M16 16 L16 7 A9 9 0 0 1 25 16 Z' fill='%23FFFFFF'/%3E%3Cpath d='M16 16 L16 25 A9 9 0 0 1 7 16 Z' fill='%23FFFFFF'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%230101F9' stroke='%23FFFFFF' stroke-width='1.5'/%3E%3C/svg%3E" />
+
+  <!-- Typography: Ref 2 Editorial Grotesk (Inter) + Ref 3 Monospace / Typewriter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular Design System CSS (relative paths for universal static hosting) -->
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/backside.css" />
+  <link rel="stylesheet" href="./css/print-system.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/modals.css" />
+</head>
+<body data-theme="paper">
+  <a class="skip-link" href="#catalogSection">Skip to archive catalog</a>
+
+  <!-- Subtle archival paper grain texture across viewport (Ref 4) -->
+  <div class="paper-grain-overlay" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       TOP ARCHIVAL MASTHEAD (Ref 6 + Ref 3)
+       ======================================================================== -->
+  <header class="masthead" id="topMasthead">
+    <div class="masthead__inner">
+      <nav class="masthead__nav masthead__nav--left" aria-label="Primary navigation">
+        <a class="masthead__link" href="#heroSection" id="navWork">Work</a>
+        <a class="masthead__link" href="#catalogSection" id="navCatalog">Catalog</a>
+        <a class="masthead__link" href="#contactFooter" id="navContact">Contact</a>
+        <span class="masthead__barcode" id="mastheadBarcode" aria-hidden="true"></span>
+      </nav>
+
+      <a class="masthead__brand" href="#heroSection" aria-label="Stacked Stack Home">
+        <span class="masthead__brand-mark" id="mastheadBrandMark" aria-hidden="true"></span>
+        <span>STACKED STACK</span>
+      </a>
+
+      <div class="masthead__nav masthead__nav--right">
+        <button type="button" class="masthead__btn" id="themeToggleBtn" aria-pressed="false" title="Toggle Blueprint cobalt drafting mode">
+          BLUEPRINT
+        </button>
+        <button type="button" class="masthead__btn masthead__btn--cobalt" id="openComposerBtn">
+          + ADD WORK
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         SECTION 01 — ELECTRIC COBALT HERO CANVAS (Ref 1 + Ref 2 + Ref 5)
+         ====================================================================== -->
+    <section class="hero-cobalt" id="heroSection" aria-label="Stacked Stack introduction">
+      <!-- Ref 5: Scattered geometric arcs, phase circles, halftone dot clusters -->
+      <div class="hero-graphics" id="heroGraphicsLayer" aria-hidden="true"></div>
+
+      <!-- Ref 1: Fine white isometric technical detail schematic -->
+      <div class="hero-iso-layer" id="heroIsoLayer" aria-hidden="true"></div>
+
+      <!-- Ref 5: Scattered coordinate typography -->
+      <div class="hero-scatter-layer" id="heroScatterLayer" aria-hidden="true">
+        <span class="scatter-glyph scatter-glyph--num">01.</span>
+        <span class="scatter-glyph scatter-glyph--month">2026</span>
+        <span class="scatter-glyph scatter-glyph--word-b">SHEET / STK—ARCH</span>
+        <span class="scatter-glyph scatter-glyph--word-a">STACKED</span>
+        <span class="scatter-glyph scatter-glyph--coord">37.5665° N  126.9780° E</span>
+        <span class="scatter-glyph scatter-glyph--time">23 00</span>
+        <span class="scatter-glyph scatter-glyph--word-c">INDEXED OBJECTS &amp; SYSTEMS</span>
+        <span class="scatter-glyph scatter-glyph--vert">ARCHIVE 01—06</span>
+      </div>
+
+      <div class="hero-cobalt__content">
+        <div class="hero-top-meta">
+          <span class="spec-stamp">VOL. 04 / 2026</span>
+          <span>INDEPENDENT ARCHIVE — SEOUL</span>
+        </div>
+
+        <div class="hero-headline-wrap">
+          <h1 class="hero-title">
+            An independent archive of <strong>objects, visual systems</strong> and material experiments.
+          </h1>
+          <p class="hero-sub">
+            Industrial prototypes, spatial furniture studies, and print-system specifications documented under one cobalt index.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalogSection" class="hero-cta" id="heroCatalogCta">
+              <span>Browse Catalog</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <button type="button" class="hero-cta hero-cta--ghost" id="openComposerHeroBtn">
+              <span>+ Upload Portfolio</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Ref 3 print-index bar -->
+      <div class="hero-footer-strip">
+        <div class="hero-footer-strip__inner">
+          <div class="hero-strip-group">
+            <span class="hero-strip-pill">REF STK—2026</span>
+            <span>LOT 96024—96079</span>
+            <span>[ARCHIVE OPEN]</span>
+          </div>
+          <div class="hero-strip-group">
+            <span class="spec-barcode" id="heroStripBarcode" aria-hidden="true"></span>
+            <span>001 — 006 / READY</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 02 — ARCHIVAL CATALOG SHEET (Ref 4 Bleed + Ref 6 Grid + Ref 3)
+         ====================================================================== -->
+    <section class="catalog-section" id="catalogSection" aria-labelledby="catalogHeading">
+      <div class="catalog-sheet">
+        <!-- Corner registration crop marks -->
+        <span class="crop-mark crop-mark--tl" aria-hidden="true"></span>
+        <span class="crop-mark crop-mark--tr" aria-hidden="true"></span>
+        <span class="crop-mark crop-mark--bl" aria-hidden="true"></span>
+        <span class="crop-mark crop-mark--br" aria-hidden="true"></span>
+
+        <!-- Ref 4: Translucent backside / reverse-side ink bleed layer -->
+        <div class="backside-bleed-layer" id="backsideBleedLayer" aria-hidden="true"></div>
+
+        <div class="catalog-content">
+          <div class="catalog-header">
+            <div class="catalog-header__meta">
+              <div class="catalog-header__meta-left">
+                <span class="spec-stamp spec-stamp--solid">INDEX</span>
+                <span>STACKEDSTACK.COM</span>
+              </div>
+              <div class="catalog-header__meta-right">
+                <span class="spec-hatch spec-hatch--sm spec-hatch--cobalt" aria-hidden="true"></span>
+                <span>SPECIMEN SHEET 02</span>
+              </div>
+            </div>
+
+            <h2 class="catalog-title" id="catalogHeading">CATALOG</h2>
+          </div>
+
+          <!-- Ref 6: Interactive Miniature Sliver Filter Strip + Live Counter -->
+          <div class="filter-console" aria-label="Archive filters">
+            <span class="filter-console__eyebrow">Filters</span>
+            <div class="filter-counter" id="filterCounter" aria-live="polite">
+              <span class="filter-counter__accent">01</span> / 06
+            </div>
+
+            <div class="sliver-strip" id="sliverStrip" role="group" aria-label="Quick preview strip">
+              <!-- Populated by js/app.js -->
+            </div>
+
+            <div class="category-tabs" id="categoryTabs" role="group" aria-label="Category filters">
+              <!-- Populated by js/app.js -->
+            </div>
+          </div>
+
+          <!-- Ref 6: Clean 3-Column Square Studio Thumbnail Grid -->
+          <div class="catalog-grid" id="catalogGrid">
+            <!-- Populated by js/app.js -->
+          </div>
+
+          <!-- Ref 3: Lower Print Specification Bar -->
+          <div class="catalog-footbar">
+            <div class="catalog-footbar__left">
+              <span class="spec-globe" id="catalogGlobe" aria-hidden="true"></span>
+              <span class="spec-target" id="catalogTarget" aria-hidden="true"></span>
+              <span>ARCHIVE SPEC: STK-SYS-04</span>
+              <span class="print-arrows" aria-hidden="true">↗↗</span>
+            </div>
+            <div class="catalog-footbar__right">
+              <span class="spec-barcode" id="catalogBarcode" aria-hidden="true"></span>
+              <span class="spec-vertical-year">2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         REF 5 — SPATIAL GEOMETRIC INTERLUDE BAND
+         ====================================================================== -->
+    <div class="spatial-interlude" aria-hidden="true">
+      <div class="spatial-interlude__inner">
+        <span class="spatial-interlude__label spatial-interlude__label--l">FIG. 05 / RHYTHM</span>
+        <div id="interludeSvgWrap" style="width:100%;height:100%;"></div>
+        <span class="spatial-interlude__label spatial-interlude__label--r">CONTACT ↘</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       SECTION 03 — ARCHIVAL MULTI-COLUMN FOOTER (Ref 6)
+       ======================================================================== -->
+  <footer class="site-footer" id="contactFooter">
+    <div class="site-footer__inner">
+      <div class="site-footer__hero-contact">
+        <p class="site-footer__statement">
+          STACKED STACK ARCHIVE<br />
+          SEOUL, REPUBLIC OF KOREA<br />
+          <a href="mailto:hello@stackedstack.com">HELLO@STACKEDSTACK.COM</a> &nbsp;&middot;&nbsp; <a href="https://stackedstack.com" target="_blank" rel="noopener noreferrer">STACKEDSTACK.COM</a>
+        </p>
+      </div>
+
+      <div class="site-footer__directory" aria-label="Archive directory">
+        <a class="footer-index-item" href="#heroSection"><span class="footer-index-item__num">01</span><span>Overview</span></a>
+        <a class="footer-index-item" href="#catalogSection"><span class="footer-index-item__num">02</span><span>Catalog</span></a>
+        <a class="footer-index-item" href="#work/001"><span class="footer-index-item__num">03</span><span>Holovision</span></a>
+        <a class="footer-index-item" href="#work/002"><span class="footer-index-item__num">04</span><span>WAND</span></a>
+        <a class="footer-index-item" href="#work/003"><span class="footer-index-item__num">05</span><span>LAND</span></a>
+        <a class="footer-index-item" href="#work/004"><span class="footer-index-item__num">06</span><span>circle</span></a>
+        <a class="footer-index-item" href="#work/005"><span class="footer-index-item__num">07</span><span>Mono Bench</span></a>
+        <a class="footer-index-item" href="#work/006"><span class="footer-index-item__num">08</span><span>Grid Spec</span></a>
+        <a class="footer-index-item" href="#catalogSection"><span class="footer-index-item__num">09</span><span>Product</span></a>
+        <a class="footer-index-item" href="#catalogSection"><span class="footer-index-item__num">10</span><span>Furniture</span></a>
+        <a class="footer-index-item" href="mailto:hello@stackedstack.com"><span class="footer-index-item__num">11</span><span>Contact</span></a>
+        <a class="footer-index-item" href="#topMasthead"><span class="footer-index-item__num">12</span><span>Top ↑</span></a>
+      </div>
+
+      <div class="site-footer__legal">
+        <span>© 2026 Stacked Stack</span>
+        <span>COBALT #0101F9 &middot; PRINT SYSTEM VER. 04</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL 01 — PROJECT DOSSIER (Ref 3 Spec Ticket + Ref 2 Editorial)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="dossierModal" role="dialog" aria-modal="true" aria-labelledby="dossierTitle" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-head__meta">
+          <span class="modal-head__ref" id="dossierHeadRef">REF STK-001</span>
+          <span>/</span>
+          <span id="dossierHeadCat">PRODUCT</span>
+        </div>
+        <button type="button" class="modal-close" id="dossierCloseBtn" aria-label="Close dossier">
+          Close ✕
+        </button>
+      </div>
+      <div class="modal-body" id="dossierBody">
+        <!-- Populated dynamically by js/app.js -->
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="dossier-nav-btn" id="dossierPrevBtn">← Prev Entry</button>
+        <span class="mono" style="font-size:10px;opacity:0.65;letter-spacing:0.08em;">KEYS: ← / → / ESC</span>
+        <button type="button" class="dossier-nav-btn" id="dossierNextBtn">Next Entry →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 02 — + ADD WORK LIVE PORTFOLIO COMPOSER
+       ======================================================================== -->
+  <div class="modal-backdrop" id="composerModal" role="dialog" aria-modal="true" aria-labelledby="composerTitle" aria-hidden="true">
+    <div class="modal-sheet modal-sheet--narrow">
+      <div class="modal-head">
+        <div class="modal-head__meta">
+          <span class="modal-head__ref">ARCHIVE COMPOSER</span>
+          <span>/</span>
+          <span>NEW ENTRY</span>
+        </div>
+        <button type="button" class="modal-close" id="composerCloseBtn" aria-label="Close composer">
+          Close ✕
+        </button>
+      </div>
+      <div class="modal-body">
+        <h2 id="composerTitle" class="sr-only">Add New Portfolio Work</h2>
+        <form class="composer-form" id="composerForm">
+          <div class="composer-note">
+            새 작업물을 이미지와 함께 즉시 카탈로그 그리드에서 미리 볼 수 있습니다(브라우저 <code>localStorage</code> 저장).
+            영구 배포하려면 <strong>Copy projects.js Snippet</strong>으로 코드를 복사해 <code>js/projects.js</code>에 추가하고 이미지를 <code>assets/projects/</code>에 넣어주세요.
+          </div>
+
+          <div class="composer-dropzone" id="composerDropzone">
+            <input type="file" id="compFileInput" accept="image/*" aria-label="Upload project image" />
+            <div class="composer-dropzone__title">Drop thumbnail image here or click to upload</div>
+            <div class="composer-dropzone__hint">Recommended: 1:1 square studio shot on light grey (#EFEFEF)</div>
+            <div class="composer-preview-wrap" id="composerPreviewWrap">
+              <img id="composerPreviewImg" alt="Preview of uploaded work" />
+            </div>
+          </div>
+
+          <div class="composer-row composer-row--3">
+            <div class="form-field">
+              <label for="compId">Index</label>
+              <input id="compId" type="text" placeholder="007" required />
+            </div>
+            <div class="form-field">
+              <label for="compTitle">Project Title</label>
+              <input id="compTitle" type="text" placeholder="e.g. Prism Lamp" required />
+            </div>
+            <div class="form-field">
+              <label for="compCategory">Category</label>
+              <select id="compCategory">
+                <option value="PRODUCT">PRODUCT</option>
+                <option value="FURNITURE">FURNITURE</option>
+                <option value="SYSTEM">SYSTEM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="composer-row">
+            <div class="form-field">
+              <label for="compTagline">Short Tagline</label>
+              <input id="compTagline" type="text" placeholder="e.g. Modular optical lamp" required />
+            </div>
+            <div class="form-field">
+              <label for="compYear">Year</label>
+              <input id="compYear" type="text" value="2026" placeholder="2026" />
+            </div>
+          </div>
+
+          <div class="composer-row">
+            <div class="form-field">
+              <label for="compMaterials">Materials</label>
+              <input id="compMaterials" type="text" placeholder="e.g. Brushed aluminum, acrylic" />
+            </div>
+            <div class="form-field">
+              <label for="compDimensions">Dimensions</label>
+              <input id="compDimensions" type="text" placeholder="e.g. 240 × 120 × 80 mm" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="compDescription">Description (blank line separates paragraphs)</label>
+            <textarea id="compDescription" placeholder="Describe the form factor, intent, and material experiments..."></textarea>
+          </div>
+
+          <div class="composer-status" id="composerStatus" role="status" aria-live="polite"></div>
+
+          <div class="composer-actions">
+            <div class="composer-actions__group">
+              <button type="button" class="dossier-nav-btn" id="copySnippetBtn">Copy projects.js Snippet</button>
+              <button type="button" class="btn-danger-ghost" id="resetDraftsBtn" style="display:none;">Clear Drafts</button>
+            </div>
+            <button type="submit" class="masthead__btn masthead__btn--cobalt" style="padding:8px 16px;">
+              Add to Live Grid ↗
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

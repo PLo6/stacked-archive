@@ -1,0 +1,189 @@
+/* ============================================================================
+ * Stacked Stack — Design System Tokens & Base Reset
+ * Palette grounded in User Reference 1 (#0101F9), Reference 2 (#031790/#DDE6FF),
+ * and Archival Print Stock from References 3, 4, and 6.
+ * ============================================================================ */
+
+:root {
+  /* Brand Electric Cobalt (Ref 1 & Ref 2) */
+  --cobalt: #0101F9;
+  --cobalt-deep: #031790;
+  --cobalt-soft: rgba(1, 1, 249, 0.08);
+  --cobalt-rule: rgba(1, 1, 249, 0.32);
+  --ice: #DDE6FF;
+  --ice-muted: rgba(221, 230, 255, 0.76);
+  --ice-rule: rgba(221, 230, 255, 0.30);
+
+  /* Archival Print Surfaces (Ref 3, 4, 6) */
+  --paper: #F4F4F6;
+  --sheet: #FFFFFF;
+  --tile-bg: #EFEFEF;
+  --stock: #E3E4E8;
+  --stock-dark: #D5D7DC;
+
+  /* Ink & Hairlines */
+  --ink: #111216;
+  --ink-secondary: #3C3F48;
+  --ink-muted: #5F636E;
+  --rule: rgba(17, 18, 22, 0.19);
+  --rule-strong: rgba(17, 18, 22, 0.80);
+  --rule-invert: rgba(255, 255, 255, 0.24);
+
+  /* Semantic Surface Aliases (overridden by blueprint mode) */
+  --bg-page: var(--paper);
+  --bg-sheet: var(--sheet);
+  --bg-card: var(--tile-bg);
+  --fg-primary: var(--ink);
+  --fg-secondary: var(--ink-secondary);
+  --fg-muted: var(--ink-muted);
+  --border-color: var(--rule);
+  --border-strong: var(--rule-strong);
+  --accent: var(--cobalt);
+  --accent-contrast: #FFFFFF;
+  --bleed-stroke: #111216;
+  --bleed-opacity: 0.082;
+  --masthead-bg: rgba(244, 244, 246, 0.94);
+
+  /* Typography (Ref 2 editorial grotesk + Ref 3 mono label system) */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-typewriter: 'Courier Prime', 'IBM Plex Mono', monospace;
+
+  /* Scale & Layout */
+  --max-sheet: 1480px;
+  --masthead-h: 52px;
+  --radius-none: 0px;
+  --radius-xs: 2px;
+
+  /* Motion */
+  --ease-print: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms var(--ease-print);
+  --t-med: 320ms var(--ease-print);
+}
+
+/* Blueprint Mode: Inverts archival paper into full electric cobalt drafting sheet */
+body[data-theme="blueprint"] {
+  --bg-page: #0101F9;
+  --bg-sheet: #0101D8;
+  --bg-card: rgba(255, 255, 255, 0.07);
+  --fg-primary: #FFFFFF;
+  --fg-secondary: rgba(221, 230, 255, 0.92);
+  --fg-muted: rgba(221, 230, 255, 0.72);
+  --border-color: rgba(221, 230, 255, 0.30);
+  --border-strong: rgba(255, 255, 255, 0.88);
+  --accent: #FFFFFF;
+  --accent-contrast: #0101F9;
+  --bleed-stroke: #FFFFFF;
+  --bleed-opacity: 0.11;
+  --masthead-bg: rgba(1, 1, 249, 0.94);
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-page);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  overflow-x: hidden;
+  transition: background-color 280ms var(--ease-print), color 280ms var(--ease-print);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--cobalt);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid #FFFFFF;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.typewriter {
+  font-family: var(--font-typewriter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
