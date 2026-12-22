@@ -1,7 +1,7 @@
 /* ============================================================================
- * Ref 4 — Translucent Backside / Reverse-Side Print Bleed Layer
- * Evokes thin archival vellum where reverse diagrams, mirrored headers,
- * crop crosshairs, and orbital stamps faintly bleed through.
+ * Ref 4 — Continuous Full-Document Backside Print Bleed Layer
+ * & Ref 1 — Upper-Right Isometric Technical Schematic Dissolution
+ * Spans the entire .archive-canvas seamlessly with zero section breaks.
  * ============================================================================ */
 
 .paper-grain-overlay {
@@ -15,6 +15,17 @@
   background-size: 240px 240px;
 }
 
+/* Single continuous document wrapper */
+.archive-canvas {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - var(--masthead-h));
+  background: var(--bg-page);
+  overflow: hidden;
+  transition: background-color 280ms var(--ease-print);
+}
+
+/* Faint reverse-side mirrored ink bleed spanning 100% height */
 .backside-bleed-layer {
   position: absolute;
   inset: 0;
@@ -65,45 +76,35 @@
   fill: none;
 }
 
-/* Registration corner crop marks on sheet containers */
-.crop-mark {
+/* Ref 1 — Fine isometric wireframe bleeding down upper-right margin */
+.iso-bleed-accent {
   position: absolute;
-  width: 14px;
-  height: 14px;
+  top: 0;
+  right: -2%;
+  width: min(46vw, 680px);
+  height: 820px;
+  z-index: 0;
   pointer-events: none;
-  z-index: 3;
+  color: var(--bleed-stroke);
+  opacity: var(--iso-opacity);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 56%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 56%, transparent 100%);
 }
 
-.crop-mark::before,
-.crop-mark::after {
-  content: '';
-  position: absolute;
-  background-color: var(--border-strong);
+.iso-bleed-accent svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-.crop-mark--tl { top: 10px; left: 10px; }
-.crop-mark--tr { top: 10px; right: 10px; }
-.crop-mark--bl { bottom: 10px; left: 10px; }
-.crop-mark--br { bottom: 10px; right: 10px; }
-
-.crop-mark--tl::before { top: 0; left: 0; width: 12px; height: 1px; }
-.crop-mark--tl::after  { top: 0; left: 0; width: 1px; height: 12px; }
-
-.crop-mark--tr::before { top: 0; right: 0; width: 12px; height: 1px; }
-.crop-mark--tr::after  { top: 0; right: 0; width: 1px; height: 12px; }
-
-.crop-mark--bl::before { bottom: 0; left: 0; width: 12px; height: 1px; }
-.crop-mark--bl::after  { bottom: 0; left: 0; width: 1px; height: 12px; }
-
-.crop-mark--br::before { bottom: 0; right: 0; width: 12px; height: 1px; }
-.crop-mark--br::after  { bottom: 0; right: 0; width: 1px; height: 12px; }
-
-body[data-theme="blueprint"] .catalog-sheet .crop-mark::before,
-body[data-theme="blueprint"] .catalog-sheet .crop-mark::after {
-  background-color: rgba(255, 255, 255, 0.72);
-}
-
-.catalog-sheet .crop-mark--tl,
-.catalog-sheet .crop-mark--tr {
-  opacity: 0.45;
+@media (max-width: 768px) {
+  .iso-bleed-accent {
+    width: 96vw;
+    height: 560px;
+    right: -14%;
+    opacity: 0.16;
+  }
+  .backside-bleed-layer {
+    opacity: calc(var(--bleed-opacity) * 0.72);
+  }
 }

@@ -1,14 +1,6 @@
 /**
  * Stacked Stack — Interactive Portfolio Application
  * Zero external runtime dependencies, pure ES module.
- * Features:
- *   - Category filtering (ALL / PRODUCT / FURNITURE / SYSTEM)
- *   - Bidirectional hover link between Ref 6 miniature slivers & 3-column grid
- *   - Live tabular counter (e.g., 01 / 06)
- *   - Project Dossier modal with Ref 3 spec ticket, barcode, keyboard nav, hash deep links
- *   - Paper / Blueprint full-cobalt theme toggle (persisted in localStorage)
- *   - Subtle pointer parallax on Hero scattered layers (respects reduced motion)
- *   - Built-in "+ ADD WORK" live entry composer with drag-drop upload & snippet copy
  */
 
 import { CATEGORIES, DEFAULT_PROJECTS } from './projects.js';
@@ -16,14 +8,13 @@ import {
   createBacksideBleedSVG,
   createBarcodeSVG,
   createHeroIsometricSVG,
-  createHeroScatteredGraphicsSVG,
-  createInterludeMotifSVG,
+  createOpeningSpatialSVG,
   createRegistrationTargetSVG,
   createWireframeGlobeSVG,
 } from './graphics.js';
 
 const STORAGE_DRAFTS_KEY = 'stackedstack_draft_entries_v1';
-const STORAGE_THEME_KEY = 'stackedstack_theme_v1';
+const STORAGE_THEME_KEY = 'stackedstack_theme_v2';
 
 const state = {
   category: 'ALL',
@@ -81,108 +72,97 @@ function escapeHtml(value) {
 }
 
 /* --------------------------------------------------------------------------
- * Initial Static Graphics Injection
+ * Procedural Graphics Mounting
  * -------------------------------------------------------------------------- */
 function mountProceduralGraphics() {
   const brandMark = document.getElementById('mastheadBrandMark');
-  if (brandMark) brandMark.innerHTML = createRegistrationTargetSVG(20);
+  if (brandMark) brandMark.innerHTML = createRegistrationTargetSVG(19);
 
   const mastheadBarcode = document.getElementById('mastheadBarcode');
   if (mastheadBarcode) {
-    mastheadBarcode.innerHTML = createBarcodeSVG('STACKED-STACK-2026', { width: 88, height: 18, bars: 28 });
+    mastheadBarcode.innerHTML = createBarcodeSVG('STACKED-STACK-2026', { width: 84, height: 16, bars: 26 });
   }
 
-  const heroGraphics = document.getElementById('heroGraphicsLayer');
-  if (heroGraphics) heroGraphics.innerHTML = createHeroScatteredGraphicsSVG();
+  const openingSpatialSvg = document.getElementById('openingSpatialSvg');
+  if (openingSpatialSvg) openingSpatialSvg.innerHTML = createOpeningSpatialSVG();
 
-  const heroIso = document.getElementById('heroIsoLayer');
-  if (heroIso) heroIso.innerHTML = createHeroIsometricSVG();
+  const isoAccent = document.getElementById('isoBleedAccent');
+  if (isoAccent) isoAccent.innerHTML = createHeroIsometricSVG();
 
   const backsideLayer = document.getElementById('backsideBleedLayer');
   if (backsideLayer) backsideLayer.innerHTML = createBacksideBleedSVG();
 
-  const interlude = document.getElementById('interludeSvgWrap');
-  if (interlude) interlude.innerHTML = createInterludeMotifSVG();
-
   const catalogGlobe = document.getElementById('catalogGlobe');
-  if (catalogGlobe) catalogGlobe.innerHTML = createWireframeGlobeSVG(26);
+  if (catalogGlobe) catalogGlobe.innerHTML = createWireframeGlobeSVG(24);
 
   const catalogTarget = document.getElementById('catalogTarget');
-  if (catalogTarget) catalogTarget.innerHTML = createRegistrationTargetSVG(24);
+  if (catalogTarget) catalogTarget.innerHTML = createRegistrationTargetSVG(22);
 
   const catalogBarcode = document.getElementById('catalogBarcode');
   if (catalogBarcode) {
-    catalogBarcode.innerHTML = createBarcodeSVG('CATALOG-STK-001-006', { width: 148, height: 26, bars: 44 });
-  }
-
-  const heroStripBarcode = document.getElementById('heroStripBarcode');
-  if (heroStripBarcode) {
-    heroStripBarcode.innerHTML = createBarcodeSVG('STK-INDEX-2026', { width: 112, height: 20, bars: 34 });
+    catalogBarcode.innerHTML = createBarcodeSVG('CATALOG-STK-001-006', { width: 144, height: 24, bars: 42 });
   }
 }
 
 /* --------------------------------------------------------------------------
- * Theme Toggle (PAPER / BLUEPRINT)
+ * Theme Toggle (Default: COBALT continuous sheet / Alternate: PAPER sheet)
  * -------------------------------------------------------------------------- */
 function applyTheme(theme) {
-  const isBlueprint = theme === 'blueprint';
-  document.body.dataset.theme = isBlueprint ? 'blueprint' : 'paper';
+  const isPaper = theme === 'paper';
+  document.body.dataset.theme = isPaper ? 'paper' : 'cobalt';
   const btn = document.getElementById('themeToggleBtn');
   if (btn) {
-    btn.textContent = isBlueprint ? 'PAPER MODE' : 'BLUEPRINT';
-    btn.setAttribute('aria-pressed', String(isBlueprint));
+    btn.textContent = isPaper ? 'COBALT' : 'PAPER';
+    btn.setAttribute('aria-pressed', String(isPaper));
   }
   try {
-    localStorage.setItem(STORAGE_THEME_KEY, isBlueprint ? 'blueprint' : 'paper');
+    localStorage.setItem(STORAGE_THEME_KEY, isPaper ? 'paper' : 'cobalt');
   } catch {
     /* ignore storage errors */
   }
 }
 
 function initTheme() {
-  let saved = 'paper';
+  let saved = 'cobalt';
   try {
-    saved = localStorage.getItem(STORAGE_THEME_KEY) || 'paper';
+    saved = localStorage.getItem(STORAGE_THEME_KEY) || 'cobalt';
   } catch {
-    saved = 'paper';
+    saved = 'cobalt';
   }
   applyTheme(saved);
   const btn = document.getElementById('themeToggleBtn');
   if (btn) {
     btn.addEventListener('click', () => {
-      const next = document.body.dataset.theme === 'blueprint' ? 'paper' : 'blueprint';
+      const next = document.body.dataset.theme === 'paper' ? 'cobalt' : 'paper';
       applyTheme(next);
     });
   }
 }
 
 /* --------------------------------------------------------------------------
- * Hero Subtle Pointer Parallax (Desktop + Reduced Motion Aware)
+ * Subtle Pointer Parallax on Opening Spatial Canvas
  * -------------------------------------------------------------------------- */
-function initHeroParallax() {
-  const hero = document.getElementById('heroSection');
-  const scatter = document.getElementById('heroScatterLayer');
-  const iso = document.getElementById('heroIsoLayer');
-  if (!hero || !scatter || !iso) return;
+function initSpatialParallax() {
+  const header = document.getElementById('openingSection');
+  const spatial = document.getElementById('openingSpatial');
+  if (!header || !spatial) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  hero.addEventListener('pointermove', (e) => {
-    if (window.innerWidth < 768) return;
-    const rect = hero.getBoundingClientRect();
+  header.addEventListener('pointermove', (e) => {
+    if (window.innerWidth < 820) return;
+    const rect = header.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    scatter.style.transform = `translate3d(${(nx * -14).toFixed(1)}px, ${(ny * -10).toFixed(1)}px, 0)`;
-    iso.style.transform = `translate3d(${(nx * 10).toFixed(1)}px, ${(ny * 8).toFixed(1)}px, 0)`;
+    spatial.style.transform = `translate3d(${(nx * -10).toFixed(1)}px, ${(ny * -7).toFixed(1)}px, 0)`;
   });
 
-  hero.addEventListener('pointerleave', () => {
-    scatter.style.transform = '';
-    iso.style.transform = '';
+  header.addEventListener('pointerleave', () => {
+    spatial.style.transform = '';
   });
 }
 
 /* --------------------------------------------------------------------------
- * Render Counter, Category Tabs, Miniature Slivers, and 3-Col Grid
+ * Catalog Counter, Tabs, Miniature Slivers & 3-Column Grid
  * -------------------------------------------------------------------------- */
 function updateFilterCounter() {
   const filtered = getFilteredProjects();
@@ -190,7 +170,7 @@ function updateFilterCounter() {
   if (!counterEl) return;
 
   if (filtered.length === 0) {
-    counterEl.innerHTML = `<span class="filter-counter__accent">00</span> / 00`;
+    counterEl.innerHTML = `00 <span class="filter-counter__muted">/ 00</span>`;
     return;
   }
 
@@ -200,7 +180,7 @@ function updateFilterCounter() {
     if (idx >= 0) activePos = idx + 1;
   }
 
-  counterEl.innerHTML = `<span class="filter-counter__accent">${padIndex(activePos)}</span> / ${padIndex(filtered.length)}`;
+  counterEl.innerHTML = `${padIndex(activePos)} <span class="filter-counter__muted">/ ${padIndex(filtered.length)}</span>`;
 }
 
 function renderCategoryTabs() {
@@ -336,7 +316,7 @@ function renderCatalog() {
 }
 
 /* --------------------------------------------------------------------------
- * Project Dossier Modal (Ref 3 Spec Ticket + Ref 2 Editorial Essay)
+ * Project Dossier Modal (White Archival Paper Specimen)
  * -------------------------------------------------------------------------- */
 function openDossier(id, syncHash = true) {
   const all = getAllProjects();
@@ -586,7 +566,6 @@ function closeComposer() {
 
 function initComposerEvents() {
   const openBtn = document.getElementById('openComposerBtn');
-  const openBtnHero = document.getElementById('openComposerHeroBtn');
   const closeBtn = document.getElementById('composerCloseBtn');
   const modal = document.getElementById('composerModal');
   const form = document.getElementById('composerForm');
@@ -599,7 +578,6 @@ function initComposerEvents() {
   const statusEl = document.getElementById('composerStatus');
 
   openBtn?.addEventListener('click', openComposer);
-  openBtnHero?.addEventListener('click', openComposer);
   closeBtn?.addEventListener('click', closeComposer);
   modal?.addEventListener('click', (e) => {
     if (e.target === modal) closeComposer();
@@ -728,7 +706,7 @@ function initKeyboardAndHash() {
 document.addEventListener('DOMContentLoaded', () => {
   mountProceduralGraphics();
   initTheme();
-  initHeroParallax();
+  initSpatialParallax();
   renderCatalog();
   initDossierEvents();
   initComposerEvents();

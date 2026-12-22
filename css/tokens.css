@@ -1,81 +1,85 @@
 /* ============================================================================
- * Stacked Stack — Design System Tokens & Base Reset
- * Palette grounded in User Reference 1 (#0101F9), Reference 2 (#031790/#DDE6FF),
- * and Archival Print Stock from References 3, 4, and 6.
+ * Stacked Stack — Continuous Single-Canvas Design Tokens
+ * Default theme ("cobalt"): one unbroken full-bleed #0101F9 electric cobalt
+ * canvas from top masthead to bottom colophon.
+ * Alternate theme ("paper"): one unbroken full-bleed #F4F4F6 archival paper
+ * canvas accented with #0101F9 cobalt ink.
  * ============================================================================ */
 
-:root {
-  /* Brand Electric Cobalt (Ref 1 & Ref 2) */
+:root,
+body[data-theme="cobalt"] {
+  /* Core Palette (Ref 1 & Ref 2) */
   --cobalt: #0101F9;
   --cobalt-deep: #031790;
-  --cobalt-soft: rgba(1, 1, 249, 0.08);
-  --cobalt-rule: rgba(1, 1, 249, 0.32);
   --ice: #DDE6FF;
-  --ice-muted: rgba(221, 230, 255, 0.76);
-  --ice-rule: rgba(221, 230, 255, 0.30);
-
-  /* Archival Print Surfaces (Ref 3, 4, 6) */
+  --ice-soft: rgba(221, 230, 255, 0.86);
   --paper: #F4F4F6;
   --sheet: #FFFFFF;
   --tile-bg: #EFEFEF;
-  --stock: #E3E4E8;
-  --stock-dark: #D5D7DC;
-
-  /* Ink & Hairlines */
   --ink: #111216;
   --ink-secondary: #3C3F48;
   --ink-muted: #5F636E;
-  --rule: rgba(17, 18, 22, 0.19);
-  --rule-strong: rgba(17, 18, 22, 0.80);
-  --rule-invert: rgba(255, 255, 255, 0.24);
 
-  /* Semantic Surface Aliases (overridden by blueprint mode) */
-  --bg-page: var(--paper);
-  --bg-sheet: var(--sheet);
-  --bg-card: var(--tile-bg);
-  --fg-primary: var(--ink);
-  --fg-secondary: var(--ink-secondary);
-  --fg-muted: var(--ink-muted);
-  --border-color: var(--rule);
-  --border-strong: var(--rule-strong);
-  --accent: var(--cobalt);
-  --accent-contrast: #FFFFFF;
-  --bleed-stroke: #111216;
-  --bleed-opacity: 0.082;
-  --masthead-bg: rgba(244, 244, 246, 0.94);
+  /* Active Canvas Tokens (Default: Seamless Full-Bleed Electric Cobalt) */
+  --bg-page: #0101F9;
+  --bg-sheet: transparent;
+  --bg-card: rgba(255, 255, 255, 0.08);
+  --tile-surface: #EFEFEF;
+  --tile-border: rgba(255, 255, 255, 0.30);
+  --fg-primary: #FFFFFF;
+  --fg-secondary: rgba(221, 230, 255, 0.90);
+  --fg-muted: rgba(221, 230, 255, 0.72);
+  --border-color: rgba(255, 255, 255, 0.22);
+  --border-strong: rgba(255, 255, 255, 0.86);
+  --accent: #FFFFFF;
+  --accent-contrast: #0101F9;
+  --stamp-solid-bg: #FFFFFF;
+  --stamp-solid-fg: #0101F9;
+  --active-bg: #FFFFFF;
+  --active-fg: #0101F9;
+  --bleed-stroke: #FFFFFF;
+  --bleed-opacity: 0.088;
+  --iso-opacity: 0.36;
+  --masthead-bg: rgba(1, 1, 249, 0.86);
 
-  /* Typography (Ref 2 editorial grotesk + Ref 3 mono label system) */
+  /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-typewriter: 'Courier Prime', 'IBM Plex Mono', monospace;
 
-  /* Scale & Layout */
-  --max-sheet: 1480px;
-  --masthead-h: 52px;
-  --radius-none: 0px;
+  /* Scale */
+  --max-sheet: 1440px;
+  --masthead-h: 48px;
   --radius-xs: 2px;
 
   /* Motion */
   --ease-print: cubic-bezier(0.22, 1, 0.36, 1);
   --t-fast: 160ms var(--ease-print);
-  --t-med: 320ms var(--ease-print);
+  --t-med: 300ms var(--ease-print);
 }
 
-/* Blueprint Mode: Inverts archival paper into full electric cobalt drafting sheet */
-body[data-theme="blueprint"] {
-  --bg-page: #0101F9;
-  --bg-sheet: #0101D8;
-  --bg-card: rgba(255, 255, 255, 0.07);
-  --fg-primary: #FFFFFF;
-  --fg-secondary: rgba(221, 230, 255, 0.92);
-  --fg-muted: rgba(221, 230, 255, 0.72);
-  --border-color: rgba(221, 230, 255, 0.30);
-  --border-strong: rgba(255, 255, 255, 0.88);
-  --accent: #FFFFFF;
-  --accent-contrast: #0101F9;
-  --bleed-stroke: #FFFFFF;
-  --bleed-opacity: 0.11;
-  --masthead-bg: rgba(1, 1, 249, 0.94);
+/* Alternate Mode: One Unbroken Seamless Archival Paper Sheet */
+body[data-theme="paper"] {
+  --bg-page: #F4F4F6;
+  --bg-sheet: transparent;
+  --bg-card: rgba(17, 18, 22, 0.05);
+  --tile-surface: #EBECEE;
+  --tile-border: rgba(17, 18, 22, 0.16);
+  --fg-primary: #111216;
+  --fg-secondary: #3C3F48;
+  --fg-muted: #5F636E;
+  --border-color: rgba(17, 18, 22, 0.18);
+  --border-strong: rgba(17, 18, 22, 0.80);
+  --accent: #0101F9;
+  --accent-contrast: #FFFFFF;
+  --stamp-solid-bg: #111216;
+  --stamp-solid-fg: #FFFFFF;
+  --active-bg: #0101F9;
+  --active-fg: #FFFFFF;
+  --bleed-stroke: #111216;
+  --bleed-opacity: 0.068;
+  --iso-opacity: 0.20;
+  --masthead-bg: rgba(244, 244, 246, 0.90);
 }
 
 /* Reset & Base */
@@ -150,18 +154,18 @@ button {
   top: -100px;
   left: 16px;
   z-index: 200;
-  padding: 10px 16px;
-  background: var(--cobalt);
-  color: #FFFFFF;
+  padding: 8px 14px;
+  background: var(--active-bg);
+  color: var(--active-fg);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  border: 1px solid #FFFFFF;
+  border: 1px solid var(--border-strong);
 }
 
 .skip-link:focus {
-  top: 12px;
+  top: 10px;
 }
 
 .tabular {
@@ -171,10 +175,6 @@ button {
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-}
-
-.typewriter {
-  font-family: var(--font-typewriter);
 }
 
 @media (prefers-reduced-motion: reduce) {

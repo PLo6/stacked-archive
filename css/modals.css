@@ -1,6 +1,8 @@
 /* ============================================================================
- * Stacked Stack — Project Dossier Modal & Live Entry Composer Modal
- * Archival print-sheet presentation with Ref 3 spec tickets & Ref 2 2-col prose.
+ * Stacked Stack — Crisp Archival Paper Modals (Dossier & + ADD WORK)
+ * Locally scopes light paper print tokens inside .modal-sheet so opening an
+ * item feels like pulling a printed white specification sheet out of the
+ * continuous electric cobalt binder.
  * ============================================================================ */
 
 .modal-backdrop {
@@ -11,7 +13,7 @@
   align-items: center;
   justify-content: center;
   padding: clamp(12px, 3vw, 32px);
-  background: rgba(10, 12, 24, 0.72);
+  background: rgba(3, 8, 56, 0.72);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   opacity: 0;
@@ -25,13 +27,25 @@
 }
 
 .modal-sheet {
+  /* Explicit white archival specimen tokens independent of canvas mode */
+  --bg-sheet: #FFFFFF;
+  --bg-card: #EFEFEF;
+  --fg-primary: #111216;
+  --fg-secondary: #3C3F48;
+  --fg-muted: #5F636E;
+  --border-color: rgba(17, 18, 22, 0.19);
+  --border-strong: rgba(17, 18, 22, 0.82);
+  --accent: #0101F9;
+  --stamp-solid-bg: #111216;
+  --stamp-solid-fg: #FFFFFF;
+
   position: relative;
   width: 100%;
   max-width: 1120px;
   max-height: calc(100vh - 36px);
-  background: var(--bg-sheet);
-  color: var(--fg-primary);
-  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  color: #111216;
+  border: 1px solid #111216;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -68,10 +82,11 @@
   letter-spacing: 0.09em;
   text-transform: uppercase;
   min-width: 0;
+  color: #111216;
 }
 
 .modal-head__ref {
-  color: var(--accent);
+  color: #0101F9;
   font-weight: 500;
 }
 
@@ -87,13 +102,13 @@
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--fg-primary);
+  color: #111216;
   transition: background-color var(--t-fast), color var(--t-fast);
 }
 
 .modal-close:hover {
-  background: var(--cobalt);
-  border-color: var(--cobalt);
+  background: #0101F9;
+  border-color: #0101F9;
   color: #FFFFFF;
 }
 
@@ -115,7 +130,7 @@
 .dossier-media {
   position: relative;
   aspect-ratio: 1 / 1;
-  background: var(--tile-bg);
+  background: #EFEFEF;
   border: 1px solid var(--border-color);
   overflow: hidden;
   display: flex;
@@ -160,7 +175,7 @@
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.1em;
-  color: var(--accent);
+  color: #0101F9;
 }
 
 .dossier-title {
@@ -169,7 +184,7 @@
   font-size: clamp(2rem, 3.6vw, 3rem);
   line-height: 0.96;
   letter-spacing: -0.045em;
-  color: var(--fg-primary);
+  color: #111216;
 }
 
 .dossier-tagline {
@@ -183,7 +198,6 @@
   font-size: 13.5px;
   line-height: 1.65;
   color: var(--fg-secondary);
-  columns: 1;
 }
 
 .dossier-essay p + p {
@@ -205,6 +219,7 @@
   padding: 12px 18px;
   border-top: 1px solid var(--border-strong);
   background: var(--bg-card);
+  color: #111216;
   flex-shrink: 0;
 }
 
@@ -219,13 +234,35 @@
   font-size: 10.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--fg-primary);
-  transition: border-color var(--t-fast), color var(--t-fast), background-color var(--t-fast);
+  color: #111216;
+  transition: border-color var(--t-fast), color var(--t-fast);
 }
 
 .dossier-nav-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: #0101F9;
+  color: #0101F9;
+}
+
+.modal-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #0101F9;
+  border: 1px solid #0101F9;
+  border-radius: var(--radius-xs);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: background-color var(--t-fast);
+}
+
+.modal-submit-btn:hover {
+  background: #031790;
+  border-color: #031790;
 }
 
 /* Composer Form Styles (+ ADD WORK) */
@@ -247,8 +284,8 @@
 
 .composer-dropzone:hover,
 .composer-dropzone.is-dragover {
-  border-color: var(--cobalt);
-  background: var(--cobalt-soft);
+  border-color: #0101F9;
+  background: rgba(1, 1, 249, 0.06);
 }
 
 .composer-dropzone input[type="file"] {
@@ -282,7 +319,7 @@
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--fg-primary);
+  color: #111216;
 }
 
 .composer-dropzone__hint {
@@ -322,8 +359,8 @@
   padding: 8px 10px;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-xs);
-  background: var(--bg-sheet);
-  color: var(--fg-primary);
+  background: #FFFFFF;
+  color: #111216;
   font-size: 13px;
   transition: border-color var(--t-fast);
 }
@@ -332,7 +369,7 @@
 .form-field select:focus,
 .form-field textarea:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: #0101F9;
 }
 
 .form-field textarea {
@@ -360,7 +397,7 @@
 .composer-status {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  color: var(--accent);
+  color: #0101F9;
   min-height: 16px;
 }
 
@@ -376,7 +413,7 @@
 .composer-note code {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--accent);
+  color: #0101F9;
 }
 
 .btn-danger-ghost {
@@ -388,11 +425,6 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #C82828;
-}
-
-body[data-theme="blueprint"] .btn-danger-ghost {
-  color: #FFD0D0;
-  border-color: rgba(255, 208, 208, 0.65);
 }
 
 .btn-danger-ghost:hover {
