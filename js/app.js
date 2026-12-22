@@ -16,43 +16,16 @@ import {
   createWireframeGlobeSVG,
 } from './graphics.js';
 
-const STORAGE_DRAFTS_KEY = 'stackedstack_draft_entries_v1';
 const STORAGE_THEME_KEY = 'stackedstack_theme_v2';
 
 const state = {
   category: 'ALL',
   hoveredId: null,
   activeDossierId: null,
-  drafts: loadDrafts(),
-  uploadedDataUrl: '',
 };
 
-/* --------------------------------------------------------------------------
- * Storage Helpers
- * -------------------------------------------------------------------------- */
-function loadDrafts() {
-  try {
-    const raw = localStorage.getItem(STORAGE_DRAFTS_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveDrafts(list) {
-  state.drafts = list;
-  try {
-    localStorage.setItem(STORAGE_DRAFTS_KEY, JSON.stringify(list));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 function getAllProjects() {
-  return [...DEFAULT_PROJECTS, ...state.drafts];
+  return [...DEFAULT_PROJECTS];
 }
 
 function getFilteredProjects() {
@@ -313,12 +286,11 @@ function renderGrid() {
   const filtered = getFilteredProjects();
 
   if (filtered.length === 0) {
-    grid.innerHTML = `<div class="catalog-empty">NO ENTRIES IN ${escapeHtml(state.category)}. USE "+ ADD WORK" TO APPEND ONE.</div>`;
+    grid.innerHTML = `<div class="catalog-empty">NO ENTRIES IN ${escapeHtml(state.category)}.</div>`;
     return;
   }
 
   grid.innerHTML = filtered.map((proj) => {
-    const isDraft = Boolean(proj.isDraft);
     return `<article
       class="work-card"
       data-id="${escapeHtml(proj.id)}"
@@ -329,7 +301,7 @@ function renderGrid() {
       <div class="work-card__media">
         <div class="work-card__overlay-top">
           <span>${escapeHtml(proj.refCode || `STK-${proj.id}`)}</span>
-          ${isDraft ? '<span class="work-card__draft-badge">DRAFT</span>' : `<span>${escapeHtml(proj.year)}</span>`}
+          <span>${escapeHtml(proj.year)}</span>
         </div>
         <img src="${escapeHtml(proj.image)}" alt="${escapeHtml(proj.alt || proj.title)}" loading="lazy" />
         <span class="work-card__tick work-card__tick--tl" aria-hidden="true"></span>
@@ -425,7 +397,6 @@ function openDossier(id, syncHash = true) {
           <div class="dossier-index-line">
             <span class="spec-stamp spec-stamp--cobalt">${escapeHtml(proj.id)}</span>
             <span class="spec-stamp">${escapeHtml(proj.category)}</span>
-            ${proj.isDraft ? '<span class="spec-stamp spec-stamp--outline-cobalt">LOCAL DRAFT</span>' : ''}
           </div>
           <h2 class="dossier-title" id="dossierTitle">${escapeHtml(proj.title)}</h2>
           <p class="dossier-tagline">${escapeHtml(proj.tagline)}</p>
@@ -471,27 +442,9 @@ function openDossier(id, syncHash = true) {
         </div>
 
         <div class="dossier-essay">${paragraphs}</div>
-
-        ${proj.isDraft ? `
-          <div class="dossier-draft-actions">
-            <button type="button" class="btn-danger-ghost" id="deleteDraftBtn" data-id="${escapeHtml(proj.id)}">
-              REMOVE DRAFT
-            </button>
-          </div>
-        ` : ''}
       </div>
     </div>
   `;
-
-  const delBtn = document.getElementById('deleteDraftBtn');
-  if (delBtn) {
-    delBtn.addEventListener('click', () => {
-      const next = state.drafts.filter((d) => d.id !== proj.id);
-      saveDrafts(next);
-      closeDossier();
-      renderCatalog();
-    });
-  }
 
   modal.classList.add('is-open');
   modal.setAttribute('aria-hidden', 'false');
@@ -538,220 +491,12 @@ function initDossierEvents() {
 }
 
 /* --------------------------------------------------------------------------
- * + ADD WORK Live Entry Composer Modal
- * -------------------------------------------------------------------------- */
-function getNextIndexCode() {
-  const all = getAllProjects();
-  const maxNum = all.reduce((acc, p) => {
-    const n = parseInt(p.id, 10);
-    return Number.isFinite(n) && n > acc ? n : acc;
-  }, 0);
-  return String(maxNum + 1).padStart(3, '0');
-}
-
-function resizeImageToDataUrl(file, maxSize = 1200) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
-        const w = Math.max(1, Math.round(img.width * scale));
-        const h = Math.max(1, Math.round(img.height * scale));
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#EFEFEF';
-        ctx.fillRect(0, 0, w, h);
-        ctx.drawImage(img, 0, 0, w, h);
-        resolve(canvas.toDataURL('image/jpeg', 0.86));
-      };
-      img.onerror = () => reject(new Error('Invalid image'));
-      img.src = String(reader.result);
-    };
-    reader.onerror = () => reject(new Error('Read failed'));
-    reader.readAsDataURL(file);
-  });
-}
-
-function buildEntryFromForm() {
-  const id = (document.getElementById('compId')?.value || getNextIndexCode()).trim();
-  const title = (document.getElementById('compTitle')?.value || '').trim();
-  const category = (document.getElementById('compCategory')?.value || 'PRODUCT').trim().toUpperCase();
-  const tagline = (document.getElementById('compTagline')?.value || '').trim();
-  const year = (document.getElementById('compYear')?.value || '2026').trim();
-  const materials = (document.getElementById('compMaterials')?.value || '').trim();
-  const dimensions = (document.getElementById('compDimensions')?.value || '').trim();
-  const descRaw = (document.getElementById('compDescription')?.value || '').trim();
-  const essay = descRaw ? descRaw.split(/\n{2,}/).map((s) => s.trim()).filter(Boolean) : [];
-  const slug = (title || 'new-work').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'new-work';
-
-  return {
-    id,
-    refCode: `STK-${id}`,
-    lot: String(96080 + state.drafts.length),
-    title,
-    category,
-    tagline,
-    year,
-    status: 'DRAFT',
-    materials: materials || 'Specified on final sheet',
-    dimensions: dimensions || 'TBD',
-    role: 'Independent Design',
-    image: state.uploadedDataUrl || './assets/projects/gridspec.png',
-    slug,
-    alt: `${id} ${title} ${tagline}`.trim(),
-    summary: essay[0] || tagline,
-    essay: essay.length ? essay : [tagline || 'New archived work.'],
-    isDraft: true,
-  };
-}
-
-function openComposer() {
-  const modal = document.getElementById('composerModal');
-  if (!modal) return;
-  const idInput = document.getElementById('compId');
-  if (idInput) idInput.value = getNextIndexCode();
-  const status = document.getElementById('composerStatus');
-  if (status) status.textContent = '';
-
-  const resetBtn = document.getElementById('resetDraftsBtn');
-  if (resetBtn) {
-    resetBtn.style.display = state.drafts.length > 0 ? 'inline-flex' : 'none';
-  }
-
-  modal.classList.add('is-open');
-  modal.setAttribute('aria-hidden', 'false');
-  document.body.classList.add('modal-open');
-}
-
-function closeComposer() {
-  const modal = document.getElementById('composerModal');
-  if (!modal) return;
-  modal.classList.remove('is-open');
-  modal.setAttribute('aria-hidden', 'true');
-  document.body.classList.remove('modal-open');
-}
-
-function initComposerEvents() {
-  const openBtn = document.getElementById('openComposerBtn');
-  const closeBtn = document.getElementById('composerCloseBtn');
-  const modal = document.getElementById('composerModal');
-  const form = document.getElementById('composerForm');
-  const dropzone = document.getElementById('composerDropzone');
-  const fileInput = document.getElementById('compFileInput');
-  const previewWrap = document.getElementById('composerPreviewWrap');
-  const previewImg = document.getElementById('composerPreviewImg');
-  const copyBtn = document.getElementById('copySnippetBtn');
-  const resetBtn = document.getElementById('resetDraftsBtn');
-  const statusEl = document.getElementById('composerStatus');
-
-  openBtn?.addEventListener('click', openComposer);
-  closeBtn?.addEventListener('click', closeComposer);
-  modal?.addEventListener('click', (e) => {
-    if (e.target === modal) closeComposer();
-  });
-
-  const handleImageFile = async (file) => {
-    if (!file || !file.type.startsWith('image/')) {
-      if (statusEl) statusEl.textContent = 'Please select an image file (PNG, JPG, WebP).';
-      return;
-    }
-    try {
-      const dataUrl = await resizeImageToDataUrl(file);
-      state.uploadedDataUrl = dataUrl;
-      if (previewImg) previewImg.src = dataUrl;
-      previewWrap?.classList.add('has-image');
-      if (statusEl) statusEl.textContent = `Loaded: ${file.name}`;
-    } catch {
-      if (statusEl) statusEl.textContent = 'Could not process image file.';
-    }
-  };
-
-  fileInput?.addEventListener('change', () => {
-    if (fileInput.files?.[0]) handleImageFile(fileInput.files[0]);
-  });
-
-  dropzone?.addEventListener('dragover', (e) => {
-    e.preventDefault();
-    dropzone.classList.add('is-dragover');
-  });
-  dropzone?.addEventListener('dragleave', () => dropzone.classList.remove('is-dragover'));
-  dropzone?.addEventListener('drop', (e) => {
-    e.preventDefault();
-    dropzone.classList.remove('is-dragover');
-    const file = e.dataTransfer?.files?.[0];
-    if (file) handleImageFile(file);
-  });
-
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const entry = buildEntryFromForm();
-    if (!entry.title) {
-      if (statusEl) statusEl.textContent = 'Project title is required.';
-      return;
-    }
-    const nextList = [...state.drafts, { ...entry, slug: undefined }];
-    const ok = saveDrafts(nextList);
-    if (!ok) {
-      if (statusEl) statusEl.textContent = 'Storage quota full — try a smaller image or remove old drafts.';
-      return;
-    }
-    state.uploadedDataUrl = '';
-    form.reset();
-    previewWrap?.classList.remove('has-image');
-    state.category = 'ALL';
-    renderCatalog();
-    closeComposer();
-    document.getElementById('catalogSection')?.scrollIntoView({ behavior: 'smooth' });
-  });
-
-  copyBtn?.addEventListener('click', async () => {
-    const entry = buildEntryFromForm();
-    const snippetObj = {
-      id: entry.id,
-      refCode: entry.refCode,
-      lot: entry.lot,
-      title: entry.title || 'New Project',
-      category: entry.category,
-      tagline: entry.tagline || 'Short tagline',
-      year: entry.year,
-      status: 'PROTOTYPE',
-      materials: entry.materials,
-      dimensions: entry.dimensions,
-      role: entry.role,
-      image: `./assets/projects/${entry.slug}.png`,
-      alt: entry.alt || entry.title || 'New project image',
-      summary: entry.summary,
-      essay: entry.essay,
-    };
-    const snippet = `${JSON.stringify(snippetObj, null, 2)},`;
-    try {
-      await navigator.clipboard.writeText(snippet);
-      if (statusEl) statusEl.textContent = 'Copied projects.js entry snippet to clipboard.';
-    } catch {
-      if (statusEl) statusEl.textContent = 'Clipboard blocked — open console to copy.';
-      console.info('Stacked Stack projects.js snippet:\n', snippet);
-    }
-  });
-
-  resetBtn?.addEventListener('click', () => {
-    saveDrafts([]);
-    renderCatalog();
-    resetBtn.style.display = 'none';
-    if (statusEl) statusEl.textContent = 'All local drafts cleared.';
-  });
-}
-
-/* --------------------------------------------------------------------------
  * Global Keyboard Shortcuts & Hash Deep-Link Routing
  * -------------------------------------------------------------------------- */
 function initKeyboardAndHash() {
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (state.activeDossierId) closeDossier();
-      else closeComposer();
+    if (e.key === 'Escape' && state.activeDossierId) {
+      closeDossier();
     } else if (state.activeDossierId && e.key === 'ArrowRight') {
       navigateDossier(1);
     } else if (state.activeDossierId && e.key === 'ArrowLeft') {
@@ -779,6 +524,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollFollowMotifs();
   renderCatalog();
   initDossierEvents();
-  initComposerEvents();
   initKeyboardAndHash();
 });

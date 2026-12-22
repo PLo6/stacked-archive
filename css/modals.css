@@ -1,5 +1,5 @@
 /* ============================================================================
- * Stacked Stack — Crisp Archival Paper Modals (Dossier & + ADD WORK)
+ * Stacked Stack — Crisp Archival Paper Modal (Project Dossier)
  * Locally scopes light paper print tokens inside .modal-sheet so opening an
  * item feels like pulling a printed white specification sheet out of the
  * continuous electric cobalt binder.
@@ -55,10 +55,6 @@
 
 .modal-backdrop.is-open .modal-sheet {
   transform: translateY(0);
-}
-
-.modal-sheet--narrow {
-  max-width: 720px;
 }
 
 /* Header Utility Strip */
@@ -205,12 +201,6 @@
   text-indent: 1.6em;
 }
 
-.dossier-draft-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
 .modal-foot {
   display: flex;
   align-items: center;
@@ -243,201 +233,8 @@
   color: #0101F9;
 }
 
-.modal-submit-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  background: #0101F9;
-  border: 1px solid #0101F9;
-  border-radius: var(--radius-xs);
-  color: #FFFFFF;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  transition: background-color var(--t-fast);
-}
-
-.modal-submit-btn:hover {
-  background: #031790;
-  border-color: #031790;
-}
-
-/* Composer Form Styles (+ ADD WORK) */
-.composer-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.composer-dropzone {
-  position: relative;
-  border: 1px dashed var(--border-strong);
-  background: var(--bg-card);
-  padding: 22px 16px;
-  text-align: center;
-  cursor: pointer;
-  transition: border-color var(--t-fast), background-color var(--t-fast);
-}
-
-.composer-dropzone:hover,
-.composer-dropzone.is-dragover {
-  border-color: #0101F9;
-  background: rgba(1, 1, 249, 0.06);
-}
-
-.composer-dropzone input[type="file"] {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.composer-preview-wrap {
-  margin-top: 12px;
-  display: none;
-  align-items: center;
-  justify-content: center;
-}
-
-.composer-preview-wrap.has-image {
-  display: flex;
-}
-
-.composer-preview-wrap img {
-  width: 140px;
-  height: 140px;
-  object-fit: cover;
-  border: 1px solid var(--border-strong);
-}
-
-.composer-dropzone__title {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #111216;
-}
-
-.composer-dropzone__hint {
-  margin-top: 4px;
-  font-size: 12px;
-  color: var(--fg-muted);
-}
-
-.composer-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.composer-row--3 {
-  grid-template-columns: 96px 1fr 150px;
-}
-
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.form-field label {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--fg-muted);
-}
-
-.form-field input,
-.form-field select,
-.form-field textarea {
-  width: 100%;
-  padding: 8px 10px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-xs);
-  background: #FFFFFF;
-  color: #111216;
-  font-size: 13px;
-  transition: border-color var(--t-fast);
-}
-
-.form-field input:focus,
-.form-field select:focus,
-.form-field textarea:focus {
-  outline: none;
-  border-color: #0101F9;
-}
-
-.form-field textarea {
-  min-height: 92px;
-  resize: vertical;
-  line-height: 1.5;
-}
-
-.composer-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border-color);
-}
-
-.composer-actions__group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.composer-status {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: #0101F9;
-  min-height: 16px;
-}
-
-.composer-note {
-  padding: 10px 12px;
-  border: 1px solid var(--border-color);
-  background: var(--bg-card);
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--fg-secondary);
-}
-
-.composer-note code {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: #0101F9;
-}
-
-.btn-danger-ghost {
-  padding: 6px 10px;
-  border: 1px solid rgba(200, 40, 40, 0.5);
-  border-radius: var(--radius-xs);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #C82828;
-}
-
-.btn-danger-ghost:hover {
-  background: #C82828;
-  color: #FFFFFF;
-}
-
 @media (max-width: 820px) {
   .dossier-grid {
-    grid-template-columns: 1fr;
-  }
-  .composer-row,
-  .composer-row--3 {
     grid-template-columns: 1fr;
   }
 }

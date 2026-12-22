@@ -53,9 +53,6 @@
         <button type="button" class="masthead__btn" id="themeToggleBtn" aria-pressed="false" title="Switch between full cobalt and archival paper sheet">
           PAPER
         </button>
-        <button type="button" class="masthead__btn masthead__btn--primary" id="openComposerBtn">
-          + ADD WORK
-        </button>
       </div>
     </div>
   </header>
@@ -197,98 +194,6 @@
         <button type="button" class="dossier-nav-btn" id="dossierPrevBtn">← Prev Entry</button>
         <span class="mono" style="font-size:10px;opacity:0.65;letter-spacing:0.08em;">KEYS: ← / → / ESC</span>
         <button type="button" class="dossier-nav-btn" id="dossierNextBtn">Next Entry →</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 02 — + ADD WORK LIVE PORTFOLIO COMPOSER -->
-  <div class="modal-backdrop" id="composerModal" role="dialog" aria-modal="true" aria-labelledby="composerTitle" aria-hidden="true">
-    <div class="modal-sheet modal-sheet--narrow">
-      <div class="modal-head">
-        <div class="modal-head__meta">
-          <span class="modal-head__ref">ARCHIVE COMPOSER</span>
-          <span>/</span>
-          <span>NEW ENTRY</span>
-        </div>
-        <button type="button" class="modal-close" id="composerCloseBtn" aria-label="Close composer">
-          Close ✕
-        </button>
-      </div>
-      <div class="modal-body">
-        <h2 id="composerTitle" class="sr-only">Add New Portfolio Work</h2>
-        <form class="composer-form" id="composerForm">
-          <div class="composer-note">
-            새 작업물을 이미지와 함께 즉시 카탈로그 그리드에서 미리 볼 수 있습니다(브라우저 <code>localStorage</code> 저장).
-            영구 배포하려면 <strong>Copy projects.js Snippet</strong>으로 코드를 복사해 <code>js/projects.js</code>에 추가하고 이미지를 <code>assets/projects/</code>에 넣어주세요.
-          </div>
-
-          <div class="composer-dropzone" id="composerDropzone">
-            <input type="file" id="compFileInput" accept="image/*" aria-label="Upload project image" />
-            <div class="composer-dropzone__title">Drop thumbnail image here or click to upload</div>
-            <div class="composer-dropzone__hint">Recommended: 1:1 square studio shot on light grey (#EFEFEF)</div>
-            <div class="composer-preview-wrap" id="composerPreviewWrap">
-              <img id="composerPreviewImg" alt="Preview of uploaded work" />
-            </div>
-          </div>
-
-          <div class="composer-row composer-row--3">
-            <div class="form-field">
-              <label for="compId">Index</label>
-              <input id="compId" type="text" placeholder="007" required />
-            </div>
-            <div class="form-field">
-              <label for="compTitle">Project Title</label>
-              <input id="compTitle" type="text" placeholder="e.g. Prism Lamp" required />
-            </div>
-            <div class="form-field">
-              <label for="compCategory">Category</label>
-              <select id="compCategory">
-                <option value="PRODUCT">PRODUCT</option>
-                <option value="FURNITURE">FURNITURE</option>
-                <option value="SYSTEM">SYSTEM</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="composer-row">
-            <div class="form-field">
-              <label for="compTagline">Short Tagline</label>
-              <input id="compTagline" type="text" placeholder="e.g. Modular optical lamp" required />
-            </div>
-            <div class="form-field">
-              <label for="compYear">Year</label>
-              <input id="compYear" type="text" value="2026" placeholder="2026" />
-            </div>
-          </div>
-
-          <div class="composer-row">
-            <div class="form-field">
-              <label for="compMaterials">Materials</label>
-              <input id="compMaterials" type="text" placeholder="e.g. Brushed aluminum, acrylic" />
-            </div>
-            <div class="form-field">
-              <label for="compDimensions">Dimensions</label>
-              <input id="compDimensions" type="text" placeholder="e.g. 240 × 120 × 80 mm" />
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label for="compDescription">Description (blank line separates paragraphs)</label>
-            <textarea id="compDescription" placeholder="Describe the form factor, intent, and material experiments..."></textarea>
-          </div>
-
-          <div class="composer-status" id="composerStatus" role="status" aria-live="polite"></div>
-
-          <div class="composer-actions">
-            <div class="composer-actions__group">
-              <button type="button" class="dossier-nav-btn" id="copySnippetBtn">Copy projects.js Snippet</button>
-              <button type="button" class="btn-danger-ghost" id="resetDraftsBtn" style="display:none;">Clear Drafts</button>
-            </div>
-            <button type="submit" class="modal-submit-btn">
-              Add to Live Grid ↗
-            </button>
-          </div>
-        </form>
       </div>
     </div>
   </div>

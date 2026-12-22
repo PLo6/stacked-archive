@@ -122,18 +122,6 @@
   background: var(--bg-card);
 }
 
-.masthead__btn--primary {
-  border-color: var(--active-bg);
-  background: var(--active-bg);
-  color: var(--active-fg);
-}
-
-.masthead__btn--primary:hover {
-  opacity: 0.9;
-  background: var(--active-bg);
-  color: var(--active-fg);
-}
-
 .masthead__barcode {
   display: inline-flex;
   align-items: center;
@@ -482,14 +470,6 @@ body[data-theme="paper"] .cat-tab {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(17, 18, 22, 0.56);
-}
-
-.work-card__draft-badge {
-  padding: 1px 5px;
-  background: var(--cobalt);
-  color: #FFFFFF;
-  font-size: 8.5px;
-  letter-spacing: 0.08em;
 }
 
 .work-card__tick {
