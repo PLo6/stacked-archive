@@ -1,0 +1,109 @@
+/* ============================================================================
+ * Ref 4 — Translucent Backside / Reverse-Side Print Bleed Layer
+ * Evokes thin archival vellum where reverse diagrams, mirrored headers,
+ * crop crosshairs, and orbital stamps faintly bleed through.
+ * ============================================================================ */
+
+.paper-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 240px 240px;
+}
+
+.backside-bleed-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: var(--bleed-opacity);
+  color: var(--bleed-stroke);
+  user-select: none;
+}
+
+.backside-bleed-layer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: blur(0.45px);
+}
+
+.backside-bleed-layer .bleed-mirror {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleX(-1);
+}
+
+.backside-bleed-layer .bleed-ghost-word {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  fill: currentColor;
+}
+
+.backside-bleed-layer .bleed-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  fill: currentColor;
+}
+
+.backside-bleed-layer .bleed-hairline {
+  stroke: currentColor;
+  stroke-width: 1;
+  fill: none;
+}
+
+.backside-bleed-layer .bleed-hairline-dashed {
+  stroke: currentColor;
+  stroke-width: 0.9;
+  stroke-dasharray: 4 6;
+  fill: none;
+}
+
+/* Registration corner crop marks on sheet containers */
+.crop-mark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.crop-mark::before,
+.crop-mark::after {
+  content: '';
+  position: absolute;
+  background-color: var(--border-strong);
+}
+
+.crop-mark--tl { top: 10px; left: 10px; }
+.crop-mark--tr { top: 10px; right: 10px; }
+.crop-mark--bl { bottom: 10px; left: 10px; }
+.crop-mark--br { bottom: 10px; right: 10px; }
+
+.crop-mark--tl::before { top: 0; left: 0; width: 12px; height: 1px; }
+.crop-mark--tl::after  { top: 0; left: 0; width: 1px; height: 12px; }
+
+.crop-mark--tr::before { top: 0; right: 0; width: 12px; height: 1px; }
+.crop-mark--tr::after  { top: 0; right: 0; width: 1px; height: 12px; }
+
+.crop-mark--bl::before { bottom: 0; left: 0; width: 12px; height: 1px; }
+.crop-mark--bl::after  { bottom: 0; left: 0; width: 1px; height: 12px; }
+
+.crop-mark--br::before { bottom: 0; right: 0; width: 12px; height: 1px; }
+.crop-mark--br::after  { bottom: 0; right: 0; width: 1px; height: 12px; }
+
+body[data-theme="blueprint"] .catalog-sheet .crop-mark::before,
+body[data-theme="blueprint"] .catalog-sheet .crop-mark::after {
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+.catalog-sheet .crop-mark--tl,
+.catalog-sheet .crop-mark--tr {
+  opacity: 0.45;
+}
