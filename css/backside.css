@@ -1,7 +1,8 @@
 /* ============================================================================
  * Ref 4 — Continuous Full-Document Backside Print Bleed Layer
- * & Ref 1 — Upper-Right Isometric Technical Schematic Dissolution
- * Spans the entire .archive-canvas seamlessly with zero section breaks.
+ * & Ref 1 / Ref 5 — Full-Viewport Fixed Scroll-Following Ambient Layers
+ * Spread evenly across every corner & flank of the screen while following
+ * scroll smoothly via requestAnimationFrame inertia.
  * ============================================================================ */
 
 .paper-grain-overlay {
@@ -25,7 +26,7 @@
   transition: background-color 280ms var(--ease-print);
 }
 
-/* Faint reverse-side mirrored ink bleed spanning 100% height */
+/* Faint reverse-side mirrored ink bleed spanning 100% height (scrolls at 1.0x) */
 .backside-bleed-layer {
   position: absolute;
   inset: 0;
@@ -76,33 +77,58 @@
   fill: none;
 }
 
-/* Ref 1 — Fine isometric wireframe bleeding down upper-right margin */
-.iso-bleed-accent {
-  position: absolute;
-  top: 0;
-  right: -2%;
-  width: min(46vw, 680px);
-  height: 820px;
-  z-index: 0;
+/* Fixed full-viewport floating field — softly follows scroll across entire screen */
+.floating-field {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
   pointer-events: none;
-  color: var(--bleed-stroke);
-  opacity: var(--iso-opacity);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 56%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 56%, transparent 100%);
+  overflow: hidden;
+  user-select: none;
 }
 
-.iso-bleed-accent svg {
+.floating-iso-layer,
+.floating-geo-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.floating-iso-layer {
+  color: var(--bleed-stroke);
+  opacity: var(--iso-opacity);
+}
+
+.floating-geo-layer--back {
+  color: var(--fg-primary);
+  opacity: var(--geo-back-opacity);
+}
+
+.floating-geo-layer--front {
+  color: var(--fg-primary);
+  opacity: var(--geo-front-opacity);
+}
+
+.floating-iso-layer svg,
+.floating-geo-layer svg {
   width: 100%;
   height: 100%;
   display: block;
 }
 
 @media (max-width: 768px) {
-  .iso-bleed-accent {
-    width: 96vw;
-    height: 560px;
-    right: -14%;
-    opacity: 0.16;
+  .floating-iso-layer {
+    opacity: 0.14;
+  }
+  .floating-geo-layer--back {
+    opacity: 0.22;
+  }
+  .floating-geo-layer--front {
+    opacity: 0.28;
+  }
+  .floating-geo-layer .geo-hide-mobile {
+    display: none;
   }
   .backside-bleed-layer {
     opacity: calc(var(--bleed-opacity) * 0.72);

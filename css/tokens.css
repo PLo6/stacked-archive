@@ -38,8 +38,10 @@ body[data-theme="cobalt"] {
   --active-bg: #FFFFFF;
   --active-fg: #0101F9;
   --bleed-stroke: #FFFFFF;
-  --bleed-opacity: 0.088;
-  --iso-opacity: 0.36;
+  --bleed-opacity: 0.062;
+  --iso-opacity: 0.24;
+  --geo-back-opacity: 0.28;
+  --geo-front-opacity: 0.44;
   --masthead-bg: rgba(1, 1, 249, 0.86);
 
   /* Typography */
@@ -77,8 +79,10 @@ body[data-theme="paper"] {
   --active-bg: #0101F9;
   --active-fg: #FFFFFF;
   --bleed-stroke: #111216;
-  --bleed-opacity: 0.068;
-  --iso-opacity: 0.20;
+  --bleed-opacity: 0.050;
+  --iso-opacity: 0.15;
+  --geo-back-opacity: 0.20;
+  --geo-front-opacity: 0.30;
   --masthead-bg: rgba(244, 244, 246, 0.90);
 }
 
