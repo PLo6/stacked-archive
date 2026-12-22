@@ -1,14 +1,17 @@
 /**
  * Stacked Stack — Interactive Portfolio Application
  * Zero external runtime dependencies, pure ES module.
+ * Includes silky damped scroll-following parallax across full-viewport
+ * geometric layers (Ref 1 + Ref 5).
  */
 
 import { CATEGORIES, DEFAULT_PROJECTS } from './projects.js';
 import {
   createBacksideBleedSVG,
   createBarcodeSVG,
-  createHeroIsometricSVG,
-  createOpeningSpatialSVG,
+  createFullCanvasIsometricSVG,
+  createFullViewportMotifsBackSVG,
+  createFullViewportMotifsFrontSVG,
   createRegistrationTargetSVG,
   createWireframeGlobeSVG,
 } from './graphics.js';
@@ -83,11 +86,14 @@ function mountProceduralGraphics() {
     mastheadBarcode.innerHTML = createBarcodeSVG('STACKED-STACK-2026', { width: 84, height: 16, bars: 26 });
   }
 
-  const openingSpatialSvg = document.getElementById('openingSpatialSvg');
-  if (openingSpatialSvg) openingSpatialSvg.innerHTML = createOpeningSpatialSVG();
+  const isoLayer = document.getElementById('floatingIsoLayer');
+  if (isoLayer) isoLayer.innerHTML = createFullCanvasIsometricSVG();
 
-  const isoAccent = document.getElementById('isoBleedAccent');
-  if (isoAccent) isoAccent.innerHTML = createHeroIsometricSVG();
+  const geoBack = document.getElementById('floatingGeoBack');
+  if (geoBack) geoBack.innerHTML = createFullViewportMotifsBackSVG();
+
+  const geoFront = document.getElementById('floatingGeoFront');
+  if (geoFront) geoFront.innerHTML = createFullViewportMotifsFrontSVG();
 
   const backsideLayer = document.getElementById('backsideBleedLayer');
   if (backsideLayer) backsideLayer.innerHTML = createBacksideBleedSVG();
@@ -140,25 +146,89 @@ function initTheme() {
 }
 
 /* --------------------------------------------------------------------------
- * Subtle Pointer Parallax on Opening Spatial Canvas
+ * Silky Scroll-Following Multi-Plane Parallax (with velocity lag & settle)
  * -------------------------------------------------------------------------- */
-function initSpatialParallax() {
-  const header = document.getElementById('openingSection');
-  const spatial = document.getElementById('openingSpatial');
-  if (!header || !spatial) return;
+function initScrollFollowMotifs() {
+  const isoLayer = document.getElementById('floatingIsoLayer');
+  const geoBack = document.getElementById('floatingGeoBack');
+  const geoFront = document.getElementById('floatingGeoFront');
+  if (!isoLayer || !geoBack || !geoFront) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  header.addEventListener('pointermove', (e) => {
-    if (window.innerWidth < 820) return;
-    const rect = header.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    spatial.style.transform = `translate3d(${(nx * -10).toFixed(1)}px, ${(ny * -7).toFixed(1)}px, 0)`;
-  });
+  let smoothY = window.scrollY || 0;
+  let smoothVel = 0;
+  let lastRawY = smoothY;
+  let targetPx = 0;
+  let targetPy = 0;
+  let smoothPx = 0;
+  let smoothPy = 0;
+  let rafId = null;
 
-  header.addEventListener('pointerleave', () => {
-    spatial.style.transform = '';
-  });
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+  function applyTransforms() {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const p = clamp(smoothY / maxScroll, 0, 1);
+    const wave = Math.sin(p * Math.PI);
+    const velLag = clamp(smoothVel, -48, 48);
+
+    const isoY = -p * 36 + velLag * 0.14;
+    const isoX = wave * 8 + smoothPx * 3;
+    isoLayer.style.transform = `translate3d(${isoX.toFixed(2)}px, ${isoY.toFixed(2)}px, 0)`;
+
+    const backY = -p * 52 + velLag * 0.24;
+    const backX = wave * 16 + smoothPx * 6;
+    geoBack.style.transform = `translate3d(${backX.toFixed(2)}px, ${backY.toFixed(2)}px, 0)`;
+
+    const frontY = -p * 74 + velLag * 0.34;
+    const frontX = -wave * 18 + smoothPx * 10;
+    geoFront.style.transform = `translate3d(${frontX.toFixed(2)}px, ${(frontY + smoothPy * 7).toFixed(2)}px, 0)`;
+  }
+
+  function step() {
+    const rawY = window.scrollY || 0;
+    const instVel = rawY - lastRawY;
+    lastRawY = rawY;
+
+    smoothY += (rawY - smoothY) * 0.075;
+    smoothVel += (instVel - smoothVel) * 0.14;
+    smoothPx += (targetPx - smoothPx) * 0.08;
+    smoothPy += (targetPy - smoothPy) * 0.08;
+
+    applyTransforms();
+
+    const unsettled =
+      Math.abs(rawY - smoothY) > 0.08 ||
+      Math.abs(smoothVel) > 0.08 ||
+      Math.abs(targetPx - smoothPx) > 0.01 ||
+      Math.abs(targetPy - smoothPy) > 0.01;
+
+    if (unsettled) {
+      rafId = requestAnimationFrame(step);
+    } else {
+      smoothY = rawY;
+      smoothVel = 0;
+      applyTransforms();
+      rafId = null;
+    }
+  }
+
+  function wake() {
+    if (rafId === null) {
+      rafId = requestAnimationFrame(step);
+    }
+  }
+
+  window.addEventListener('scroll', wake, { passive: true });
+  window.addEventListener('resize', wake, { passive: true });
+  window.addEventListener('pointermove', (e) => {
+    if (window.innerWidth < 820) return;
+    targetPx = (e.clientX / window.innerWidth) - 0.5;
+    targetPy = (e.clientY / window.innerHeight) - 0.5;
+    wake();
+  }, { passive: true });
+
+  applyTransforms();
 }
 
 /* --------------------------------------------------------------------------
@@ -706,7 +776,7 @@ function initKeyboardAndHash() {
 document.addEventListener('DOMContentLoaded', () => {
   mountProceduralGraphics();
   initTheme();
-  initSpatialParallax();
+  initScrollFollowMotifs();
   renderCatalog();
   initDossierEvents();
   initComposerEvents();

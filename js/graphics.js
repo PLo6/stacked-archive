@@ -1,8 +1,8 @@
 /**
  * Stacked Stack — Procedural Vector Graphics Library
- * Pure inline SVG generators using currentColor so every motif renders
- * cleanly on both the continuous electric cobalt canvas (#0101F9) and the
- * alternate archival paper canvas (#F4F4F6).
+ * Full-viewport distributed geometric motifs (Ref 5) + isometric technical
+ * schematic (Ref 1) + full-height reverse-side ink bleed (Ref 4) + barcodes (Ref 3).
+ * Uses currentColor so every layer adapts across COBALT and PAPER modes.
  */
 
 function hashString(str) {
@@ -76,60 +76,12 @@ export function createWireframeGlobeSVG(size = 26) {
   </svg>`;
 }
 
-/**
- * Ref 1 — Fine isometric mechanical detail wireframe along upper-right margin
- */
-export function createHeroIsometricSVG() {
-  return `<svg viewBox="0 0 640 820" width="100%" height="100%" preserveAspectRatio="xMaxYMin slice" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
-    <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M180 185 L430 40 L560 115"/>
-      <path d="M290 122 L290 780"/>
-      <path d="M318 106 L318 764"/>
-      <path d="M430 40 L430 700"/>
-      <path d="M482 70 L482 720"/>
-      <path d="M242 222 L242 800"/>
-      <path d="M262 210 L262 790"/>
-      <path d="M196 196 L354 287 L354 810"/>
-      <path d="M196 196 L196 760"/>
-      <path d="M354 287 L560 168"/>
-      <line x1="406" y1="110" x2="406" y2="740" stroke-width="1.4"/>
-      <line x1="418" y1="110" x2="418" y2="740" stroke-width="1.4"/>
-      <ellipse cx="412" cy="252" rx="14" ry="7"/>
-      <ellipse cx="412" cy="264" rx="14" ry="7"/>
-      <ellipse cx="412" cy="276" rx="14" ry="7"/>
-      <ellipse cx="412" cy="288" rx="14" ry="7"/>
-      <ellipse cx="412" cy="300" rx="14" ry="7"/>
-      <ellipse cx="412" cy="312" rx="14" ry="7"/>
-      <ellipse cx="412" cy="324" rx="14" ry="7"/>
-      <ellipse cx="412" cy="340" rx="22" ry="11" stroke-width="1.3"/>
-      <path d="M390 340 L390 364 A22 11 0 0 0 434 364 L434 340"/>
-      <path d="M434 334 L498 370 L498 430 L470 414 L470 382 L432 360"/>
-      <circle cx="484" cy="404" r="5"/>
-      <circle cx="386" cy="356" r="5"/>
-      <ellipse cx="412" cy="512" rx="14" ry="7"/>
-      <ellipse cx="412" cy="524" rx="14" ry="7"/>
-      <ellipse cx="412" cy="536" rx="14" ry="7"/>
-      <ellipse cx="412" cy="548" rx="14" ry="7"/>
-      <ellipse cx="412" cy="560" rx="14" ry="7"/>
-      <ellipse cx="412" cy="572" rx="14" ry="7"/>
-      <ellipse cx="412" cy="584" rx="14" ry="7"/>
-      <ellipse cx="412" cy="600" rx="22" ry="11" stroke-width="1.3"/>
-      <path d="M390 600 L390 624 A22 11 0 0 0 434 624 L434 600"/>
-      <path d="M434 594 L498 630 L498 690 L470 674 L470 642 L432 620"/>
-      <circle cx="484" cy="664" r="5"/>
-      <circle cx="386" cy="616" r="5"/>
-      <line x1="120" y1="220" x2="170" y2="192" stroke-dasharray="3 5" stroke-opacity="0.55"/>
-      <line x1="560" y1="115" x2="620" y2="80" stroke-dasharray="3 5" stroke-opacity="0.55"/>
-    </g>
-  </svg>`;
-}
-
 function buildDotCluster(startX, startY, cols, rows, step, baseR, seed) {
   const rand = makeRng(seed);
   const parts = [];
   for (let r = 0; r < rows; r += 1) {
     for (let c = 0; c < cols; c += 1) {
-      if (rand() <= 0.22) continue;
+      if (rand() <= 0.24) continue;
       const rad = (baseR * (0.45 + rand() * 0.72)).toFixed(2);
       parts.push(`<circle cx="${(startX + c * step).toFixed(1)}" cy="${(startY + r * step).toFixed(1)}" r="${rad}" fill="currentColor"/>`);
     }
@@ -151,73 +103,174 @@ function buildRingColumn(x, y, count, gap, r = 3.0, fillEvery = 0) {
 }
 
 /**
- * Ref 5 — Compact right-column spatial geometric composition inside .opening-spatial
- * Carefully separated from corner coordinate tokens so zero overlap occurs.
+ * Ref 1 — Balanced isometric architectural linework spanning both upper-right
+ * and lower-left diagonals across the entire viewport (1440×900).
  */
-export function createOpeningSpatialSVG() {
-  const clusterA = buildDotCluster(185, 30, 14, 5, 7, 2.0, 'open-cluster-a');
-  const clusterB = buildDotCluster(44, 108, 10, 4, 6.8, 1.85, 'open-cluster-b');
-  const ringsMid = buildRingColumn(354, 48, 5, 14, 2.6, 3);
-  const ringsLeft = buildRingColumn(24, 58, 4, 13, 2.4);
+export function createFullCanvasIsometricSVG() {
+  return `<svg viewBox="0 0 1440 900" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.05" aria-hidden="true">
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <!-- Diagonal structural datum lines across full frame -->
+      <line x1="60" y1="840" x2="1120" y2="230" stroke-dasharray="4 7" stroke-opacity="0.45"/>
+      <line x1="340" y1="40" x2="1400" y2="650" stroke-dasharray="3 8" stroke-opacity="0.38"/>
 
-  return `<svg class="opening-spatial__svg" viewBox="0 0 560 230" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Upper-right isometric frame & coiled rod (Ref 1) -->
+      <path d="M980 210 L1185 90 L1380 202"/>
+      <path d="M1115 130 L1115 740"/>
+      <path d="M1140 116 L1140 726"/>
+      <path d="M1185 90 L1185 690"/>
+      <path d="M1260 134 L1260 710"/>
+      <line x1="1216" y1="160" x2="1216" y2="790" stroke-width="1.35"/>
+      <line x1="1228" y1="160" x2="1228" y2="790" stroke-width="1.35"/>
+      <ellipse cx="1222" cy="310" rx="14" ry="7"/>
+      <ellipse cx="1222" cy="322" rx="14" ry="7"/>
+      <ellipse cx="1222" cy="334" rx="14" ry="7"/>
+      <ellipse cx="1222" cy="346" rx="14" ry="7"/>
+      <ellipse cx="1222" cy="358" rx="14" ry="7"/>
+      <ellipse cx="1222" cy="376" rx="22" ry="11" stroke-width="1.25"/>
+      <path d="M1200 376 L1200 400 A22 11 0 0 0 1244 400 L1244 376"/>
+
+      <!-- Lower-left balancing isometric flange & rod -->
+      <path d="M40 590 L215 690 L215 880"/>
+      <path d="M125 638 L125 880"/>
+      <path d="M215 690 L430 566"/>
+      <line x1="176" y1="470" x2="176" y2="850" stroke-width="1.25" stroke-opacity="0.72"/>
+      <line x1="186" y1="470" x2="186" y2="850" stroke-width="1.25" stroke-opacity="0.72"/>
+      <ellipse cx="181" cy="600" rx="12" ry="6" stroke-opacity="0.75"/>
+      <ellipse cx="181" cy="612" rx="12" ry="6" stroke-opacity="0.75"/>
+      <ellipse cx="181" cy="624" rx="12" ry="6" stroke-opacity="0.75"/>
+      <ellipse cx="181" cy="636" rx="12" ry="6" stroke-opacity="0.75"/>
+    </g>
+  </svg>`;
+}
+
+/**
+ * Ref 5 — Back Ambient Layer spread evenly across ALL 8 regions of the viewport
+ * (top-left, top-center, top-right, mid-left, mid-right, bottom-left, bottom-center, bottom-right).
+ */
+export function createFullViewportMotifsBackSVG() {
+  const topLeftDots = buildDotCluster(44, 152, 13, 5, 8.2, 2.0, 'fv-tl');
+  const topRightDots = buildDotCluster(1126, 128, 15, 5, 8.2, 2.1, 'fv-tr');
+  const midLeftDots = buildDotCluster(34, 480, 9, 5, 7.6, 1.9, 'fv-ml');
+  const midRightDots = buildDotCluster(1284, 310, 12, 4, 8.0, 1.9, 'fv-mr');
+  const botLeftDots = buildDotCluster(74, 706, 14, 5, 8.2, 2.0, 'fv-bl');
+  const botCenterDots = buildDotCluster(616, 774, 16, 4, 8.0, 1.85, 'fv-bc');
+  const botRightDots = buildDotCluster(1148, 692, 15, 5, 8.2, 2.05, 'fv-br');
+
+  const ringsTopLeft = buildRingColumn(218, 102, 5, 16, 2.8);
+  const ringsMidLeft = buildRingColumn(118, 290, 6, 16, 2.9, 3);
+  const ringsMidRight = buildRingColumn(1392, 412, 6, 16, 2.9, 3);
+  const ringsBotRight = buildRingColumn(1096, 712, 5, 16, 2.8);
+
+  return `<svg viewBox="0 0 1440 900" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
-      <filter id="openOpticalBlur" x="-50%" y="-50%" width="200%" height="200%">
-        <feGaussianBlur stdDeviation="5.5"/>
+      <filter id="fvOpticalBlur" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="8"/>
       </filter>
     </defs>
 
-    <!-- Subtle optical blur accents (Ref 5) -->
-    <g opacity="0.28" filter="url(#openOpticalBlur)">
-      <ellipse cx="268" cy="116" rx="34" ry="18" fill="currentColor"/>
-      <circle cx="430" cy="126" r="20" fill="currentColor"/>
+    <!-- Soft optical blurred orbs distributed across screen corners & center-edges -->
+    <g opacity="0.34" filter="url(#fvOpticalBlur)">
+      <ellipse cx="290" cy="148" rx="46" ry="24" fill="currentColor"/>
+      <circle cx="1180" cy="240" r="34" fill="currentColor"/>
+      <ellipse cx="1360" cy="610" rx="40" ry="26" fill="currentColor"/>
+      <circle cx="180" cy="790" r="36" fill="currentColor"/>
+      <ellipse cx="720" cy="832" rx="58" ry="20" fill="currentColor"/>
     </g>
 
-    <!-- Sparse dot-matrix clusters -->
-    <g opacity="0.72">${clusterA}</g>
-    <g opacity="0.58">${clusterB}</g>
+    <!-- Dot-matrix clusters across all 4 quadrants & perimeter -->
+    <g opacity="0.72">${topLeftDots}</g>
+    <g opacity="0.75">${topRightDots}</g>
+    <g opacity="0.62">${midLeftDots}</g>
+    <g opacity="0.62">${midRightDots}</g>
+    <g opacity="0.70">${botLeftDots}</g>
+    <g opacity="0.56">${botCenterDots}</g>
+    <g opacity="0.72">${botRightDots}</g>
 
-    <!-- Hollow ring columns -->
-    <g opacity="0.58">${ringsLeft}</g>
-    <g opacity="0.62">${ringsMid}</g>
+    <!-- Vertical hollow ring columns -->
+    <g opacity="0.65">${ringsTopLeft}</g>
+    <g opacity="0.62">${ringsMidLeft}</g>
+    <g opacity="0.62">${ringsMidRight}</g>
+    <g opacity="0.62">${ringsBotRight}</g>
 
-    <!-- Crisp geometric arc / crescent pairs (Ref 5) -->
-    <g fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.82">
-      <path d="M164 102 A22 22 0 0 0 164 146"/>
-      <path d="M184 102 A22 22 0 0 1 184 146"/>
-      <path d="M204 102 A22 22 0 0 0 204 146"/>
-      <circle cx="192" cy="160" r="6.5" fill="currentColor" stroke="none"/>
+    <!-- Horizontal dotted coordinate tracks -->
+    <g opacity="0.60" fill="currentColor">
+      <circle cx="540" cy="112" r="1.9"/><circle cx="554" cy="112" r="1.9"/><circle cx="568" cy="112" r="1.9"/><circle cx="582" cy="112" r="1.9"/>
+      <circle cx="596" cy="112" r="1.9"/><circle cx="610" cy="112" r="1.9"/><circle cx="624" cy="112" r="1.9"/><circle cx="638" cy="112" r="1.9"/>
+      <circle cx="652" cy="112" r="1.9"/><circle cx="666" cy="112" r="1.9"/>
+      <circle cx="316" cy="806" r="1.9"/><circle cx="330" cy="806" r="1.9"/><circle cx="344" cy="806" r="1.9"/><circle cx="358" cy="806" r="1.9"/>
+      <circle cx="372" cy="806" r="1.9"/><circle cx="386" cy="806" r="1.9"/><circle cx="400" cy="806" r="1.9"/><circle cx="414" cy="806" r="1.9"/>
+    </g>
+  </svg>`;
+}
+
+/**
+ * Ref 5 — Front Crisp Geometric Layer distributed around ALL screen edges
+ * Keeps the central display typography zone open while surrounding the entire
+ * viewport with arcs, phase circles, and scattered coordinate labels.
+ */
+export function createFullViewportMotifsFrontSVG() {
+  return `<svg viewBox="0 0 1440 900" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- TOP-LEFT -->
+    <text class="geo-hide-mobile" x="44" y="122" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2.2" fill="currentColor" opacity="0.86">SHEET / STK—ARCH</text>
+    <circle cx="342" cy="118" r="7" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.76"/>
+
+    <!-- TOP-CENTER subtle phase marker -->
+    <g class="geo-hide-mobile" transform="translate(762, 112)" opacity="0.78">
+      <circle cx="0" cy="0" r="6" fill="none" stroke="currentColor" stroke-width="1.15"/>
+      <path d="M18 -6 A6 6 0 0 1 18 6 Z" fill="currentColor"/>
+      <circle cx="36" cy="0" r="6" fill="currentColor"/>
+      <rect x="52" y="-7" width="2.5" height="14" fill="currentColor"/>
     </g>
 
-    <!-- Phase-circle progression sequence (Ref 5) -->
-    <g transform="translate(262, 134)" opacity="0.9">
-      <circle cx="0" cy="0" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/>
-      <path d="M24 -8 A8 8 0 0 1 24 8 Z" fill="currentColor"/>
-      <circle cx="48" cy="0" r="8" fill="currentColor"/>
-      <circle cx="72" cy="0" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/>
-      <rect x="94" y="-9" width="3.5" height="18" fill="currentColor"/>
-      <path d="M118 8 A8 8 0 0 0 134 8 Z" fill="currentColor"/>
-      <path d="M144 8 A8 8 0 0 0 160 8 Z" fill="currentColor"/>
-      <circle cx="182" cy="0" r="8" fill="currentColor" opacity="0.65"/>
+    <!-- TOP-RIGHT -->
+    <text x="1396" y="138" text-anchor="end" font-family="Inter, Helvetica Neue, sans-serif" font-weight="300" font-size="44" letter-spacing="-2" fill="currentColor" opacity="0.94">01.</text>
+    <text class="geo-hide-mobile" x="1396" y="164" text-anchor="end" font-family="Inter, Helvetica Neue, sans-serif" font-weight="400" font-size="15" letter-spacing="0.5" fill="currentColor" opacity="0.78">2026</text>
+
+    <!-- MID-LEFT arc brackets & time -->
+    <g fill="none" stroke="currentColor" stroke-width="1.25" opacity="0.84">
+      <path d="M44 374 A26 26 0 0 0 44 426"/>
+      <path d="M68 374 A26 26 0 0 1 68 426"/>
+      <path d="M92 374 A26 26 0 0 0 92 426"/>
+      <circle cx="78" cy="446" r="7.5" fill="currentColor" stroke="none"/>
+    </g>
+    <text class="geo-hide-mobile" x="44" y="592" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2.4" fill="currentColor" opacity="0.84">23 00</text>
+
+    <!-- MID-RIGHT phase circle progression -->
+    <g transform="translate(1196, 492)" opacity="0.88">
+      <circle cx="0" cy="0" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M26 -9 A9 9 0 0 1 26 9 Z" fill="currentColor"/>
+      <circle cx="52" cy="0" r="9" fill="currentColor"/>
+      <circle cx="78" cy="0" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <rect x="102" y="-10" width="3.5" height="20" fill="currentColor"/>
+      <path d="M126 9 A9 9 0 0 0 144 9 Z" fill="currentColor"/>
+      <path d="M156 9 A9 9 0 0 0 174 9 Z" fill="currentColor"/>
+      <circle cx="198" cy="0" r="10.5" fill="currentColor"/>
     </g>
 
-    <!-- Horizontal dotted coordinate line -->
-    <g opacity="0.58" fill="currentColor">
-      <circle cx="282" cy="176" r="1.6"/><circle cx="292" cy="176" r="1.6"/><circle cx="302" cy="176" r="1.6"/>
-      <circle cx="312" cy="176" r="1.6"/><circle cx="322" cy="176" r="1.6"/><circle cx="332" cy="176" r="1.6"/>
-      <circle cx="342" cy="176" r="1.6"/><circle cx="352" cy="176" r="1.6"/><circle cx="362" cy="176" r="1.6"/>
+    <!-- BOTTOM-LEFT -->
+    <g fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.78">
+      <path d="M214 692 A18 18 0 0 0 214 728"/>
+      <path d="M232 692 A18 18 0 0 1 232 728"/>
+    </g>
+    <text class="geo-hide-mobile" x="46" y="838" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="2" fill="currentColor" opacity="0.78">ARCHIVE 01—06</text>
+
+    <!-- BOTTOM-CENTER rhythmic half-circles -->
+    <g class="geo-hide-mobile" transform="translate(658, 822)" opacity="0.82" fill="currentColor">
+      <circle cx="0" cy="0" r="7" fill="none" stroke="currentColor" stroke-width="1.15"/>
+      <path d="M22 7 A8 8 0 0 0 38 7 Z"/>
+      <path d="M48 7 A8 8 0 0 0 64 7 Z"/>
+      <path d="M74 7 A8 8 0 0 0 90 7 Z"/>
+      <rect x="108" y="-8" width="2.5" height="16"/>
     </g>
 
-    <!-- Single crisp punctuation ring -->
-    <circle cx="496" cy="128" r="11" fill="currentColor" opacity="0.9"/>
-    <circle cx="122" cy="56" r="5" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.62"/>
+    <!-- BOTTOM-RIGHT -->
+    <circle cx="1376" cy="656" r="12" fill="currentColor" opacity="0.88"/>
+    <text class="geo-hide-mobile" x="1396" y="838" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1.6" fill="currentColor" opacity="0.78">37.5665° N · 126.9780° E</text>
   </svg>`;
 }
 
 /**
  * Ref 4 — Continuous tall reverse-side print bleed sheet behind entire document
- * Mirrors select headers horizontally, places faint orbital spheres, crosshairs,
- * circular stamp rings, and sparse geometric rhythm marks from top to footer.
  */
 export function createBacksideBleedSVG() {
   const marginDots = buildDotCluster(44, 1780, 14, 5, 11, 2.2, 'bleed-footer-dots');
@@ -228,7 +281,6 @@ export function createBacksideBleedSVG() {
       <path id="stampCirclePath" d="M 220,1680 m -92,0 a 92,92 0 1,1 184,0 a 92,92 0 1,1 -184,0"/>
     </defs>
 
-    <!-- Continuous datum hairlines & drafting boxes -->
     <g class="bleed-hairline">
       <line x1="80" y1="360" x2="1360" y2="360"/>
       <line x1="480" y1="40" x2="480" y2="2360"/>
@@ -248,7 +300,6 @@ export function createBacksideBleedSVG() {
       <ellipse cx="1180" cy="640" rx="52" ry="144"/>
     </g>
 
-    <!-- Large registration '+' crosses (Ref 4) -->
     <g class="bleed-hairline" stroke-width="1.3">
       <path d="M260 280 v56 M232 308 h56"/>
       <path d="M1220 960 v56 M1192 988 h56"/>
@@ -256,7 +307,6 @@ export function createBacksideBleedSVG() {
       <path d="M1280 2080 v52 M1254 2106 h52"/>
     </g>
 
-    <!-- Reversed / mirrored ghost typography evoking reverse-side ink bleed -->
     <g class="bleed-mirror">
       <text x="1160" y="470" font-size="108" class="bleed-ghost-word" text-anchor="end">STACKED</text>
     </g>
@@ -267,15 +317,12 @@ export function createBacksideBleedSVG() {
       <text x="1320" y="2140" font-size="92" class="bleed-ghost-word" text-anchor="end">ARCHIVE</text>
     </g>
 
-    <!-- Faint ghosted technical micro-labels -->
-    <text x="116" y="384" font-size="12" class="bleed-mono">FIELD REPORT // REVERSE IMPRESSION 04</text>
+    <text x="116" y="210" font-size="12" class="bleed-mono">FIELD REPORT // REVERSE IMPRESSION 04</text>
     <text x="980" y="1410" font-size="12" class="bleed-mono">SPECIFICATION  LOT 96024  [INTERNAL]</text>
     <text x="160" y="1010" font-size="12" class="bleed-mono">DATUM — 01 / 06</text>
 
-    <!-- Faint editorial serif numeral motif (Ref 4) -->
     <text x="860" y="880" font-size="190" font-family="Georgia, serif" fill="currentColor" opacity="0.52">04</text>
 
-    <!-- Circular stamp ring (Ref 4) -->
     <g class="bleed-hairline">
       <circle cx="220" cy="1680" r="108"/>
       <circle cx="220" cy="1680" r="64"/>
@@ -286,11 +333,9 @@ export function createBacksideBleedSVG() {
       <textPath href="#stampCirclePath" startOffset="0%">STACKED STACK • VISUAL ARCHIVE • SEOUL • PRINT SYSTEM •</textPath>
     </text>
 
-    <!-- Sparse Ref 5 dot clusters echoed faintly along lower margins -->
     <g opacity="0.65">${midDots}</g>
     <g opacity="0.65">${marginDots}</g>
 
-    <!-- Vertical rotated micro tag -->
     <text x="812" y="1080" font-size="11" class="bleed-mono" transform="rotate(90 812 1080)">INDEX — REVERSE SIDE // VER. 2026</text>
   </svg>`;
 }

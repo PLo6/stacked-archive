@@ -65,11 +65,15 @@
     <!-- Ref 4: Translucent backside / reverse-side ink bleed spanning full height -->
     <div class="backside-bleed-layer" id="backsideBleedLayer" aria-hidden="true"></div>
 
-    <!-- Ref 1: Fine white isometric technical detail along upper-right margin -->
-    <div class="iso-bleed-accent" id="isoBleedAccent" aria-hidden="true"></div>
+    <!-- Ref 1 & Ref 5: Full-viewport ambient motifs that follow scroll gently -->
+    <div class="floating-field" id="floatingField" aria-hidden="true">
+      <div class="floating-iso-layer" id="floatingIsoLayer"></div>
+      <div class="floating-geo-layer floating-geo-layer--back" id="floatingGeoBack"></div>
+      <div class="floating-geo-layer floating-geo-layer--front" id="floatingGeoFront"></div>
+    </div>
 
     <main class="archive-content">
-      <!-- Compact Opening Poster — flows straight into CATALOG above the fold -->
+      <!-- Full-viewport monumental editorial opening on pure cobalt (#0101F9) -->
       <header class="opening-poster" id="openingSection">
         <div class="opening-poster__editorial">
           <div class="opening-meta">
@@ -83,14 +87,9 @@
           </h1>
         </div>
 
-        <!-- Ref 5: Dedicated open spatial field with scattered typography & motifs -->
-        <div class="opening-spatial" id="openingSpatial" aria-hidden="true">
-          <div id="openingSpatialSvg" style="width:100%;height:100%;"></div>
-          <span class="spatial-token spatial-token--code">SHEET / STK—ARCH</span>
-          <span class="spatial-token spatial-token--num">01.</span>
-          <span class="spatial-token spatial-token--year">2026</span>
-          <span class="spatial-token spatial-token--time">23 00</span>
-          <span class="spatial-token spatial-token--coord">37.5665° N &middot; 126.9780° E</span>
+        <div class="opening-scroll-cue">
+          <a href="#catalogSection">Scroll to Catalog ↓</a>
+          <span>001 — 006</span>
         </div>
       </header>
 
