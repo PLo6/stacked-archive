@@ -1,7 +1,7 @@
 /* ============================================================================
  * Ref 3 — Industrial Print & Label System Primitives
- * Modular hairline spec tickets, inverted stamps, vertical year stamps,
- * diagonal hatch swatches, wireframe globes, registration targets, barcodes.
+ * Inherits current theme tokens so marks render cleanly on both the continuous
+ * cobalt canvas (#0101F9), paper canvas (#F4F4F6), and white paper modals.
  * ============================================================================ */
 
 .spec-stamp {
@@ -10,10 +10,10 @@
   justify-content: center;
   padding: 2px 7px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 500;
   line-height: 1.3;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-xs);
@@ -23,9 +23,9 @@
 }
 
 .spec-stamp--solid {
-  background: var(--fg-primary);
-  color: var(--bg-sheet);
-  border-color: var(--fg-primary);
+  background: var(--stamp-solid-bg);
+  color: var(--stamp-solid-fg);
+  border-color: var(--stamp-solid-bg);
 }
 
 .spec-stamp--cobalt {
@@ -34,28 +34,17 @@
   border-color: var(--cobalt);
 }
 
-body[data-theme="blueprint"] .spec-stamp--cobalt {
-  background: #FFFFFF;
-  color: var(--cobalt);
-  border-color: #FFFFFF;
-}
-
 .spec-stamp--outline-cobalt {
   color: var(--cobalt);
   border-color: var(--cobalt);
   background: transparent;
 }
 
-body[data-theme="blueprint"] .spec-stamp--outline-cobalt {
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.85);
-}
-
 .spec-vertical-year {
   writing-mode: vertical-rl;
   text-orientation: mixed;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.14em;
   line-height: 1;
@@ -66,7 +55,7 @@ body[data-theme="blueprint"] .spec-stamp--outline-cobalt {
 
 .spec-hatch {
   width: 44px;
-  height: 16px;
+  height: 14px;
   border: 1px solid var(--border-strong);
   background-image: repeating-linear-gradient(
     -45deg,
@@ -75,25 +64,20 @@ body[data-theme="blueprint"] .spec-stamp--outline-cobalt {
     transparent 2px,
     transparent 6px
   );
-  color: var(--fg-primary);
+  color: var(--accent);
   flex-shrink: 0;
 }
 
-.spec-hatch--cobalt {
-  color: var(--cobalt);
-  border-color: var(--cobalt);
-}
-
-body[data-theme="blueprint"] .spec-hatch--cobalt {
-  color: #FFFFFF;
-  border-color: #FFFFFF;
-}
-
 .spec-hatch--sm {
-  width: 30px;
-  height: 10px;
+  width: 28px;
+  height: 9px;
   border-color: var(--border-color);
-  opacity: 0.72;
+  opacity: 0.85;
+}
+
+.spec-hatch--cobalt {
+  color: var(--accent);
+  border-color: var(--border-color);
 }
 
 .spec-barcode {
@@ -117,7 +101,7 @@ body[data-theme="blueprint"] .spec-hatch--cobalt {
   flex-shrink: 0;
 }
 
-/* Modular Ref 3 Spec Ticket */
+/* Modular Ref 3 Spec Ticket (used inside crisp white Project Dossier modals) */
 .spec-ticket {
   border: 1px solid var(--border-strong);
   background: var(--bg-sheet);
@@ -197,29 +181,6 @@ body[data-theme="blueprint"] .spec-hatch--cobalt {
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.08em;
-}
-
-/* Horizontal archival strip used in catalog & masthead */
-.print-rule-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 8px 0;
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fg-muted);
-}
-
-.print-rule-bar__group {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
 }
 
 .print-arrows {
